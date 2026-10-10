@@ -1,0 +1,8 @@
+expression CheminDonnees = "C:\ProjetRetail\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+
+expression DateDebut = #date(2025, 1, 1) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Date
+
+expression DateFin = #date(2026, 6, 30) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Date

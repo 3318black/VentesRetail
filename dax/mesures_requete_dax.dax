@@ -1,0 +1,368 @@
+// Colle ce bloc entier dans la vue Requete DAX, puis clique
+// "Mettre a jour le modele : ajouter de nouvelles mesures"
+
+DEFINE
+    MEASURE '_Mesures'[CA HT] =
+        SUM ( fait_ventes[ca_ht] )
+
+    MEASURE '_Mesures'[Cout HT] =
+        SUM ( fait_ventes[cout_ht] )
+
+    MEASURE '_Mesures'[Marge HT] =
+        SUM ( fait_ventes[marge_ht] )
+
+    MEASURE '_Mesures'[Taux de marge %] =
+        DIVIDE ( [Marge HT], [CA HT] )        // jamais une moyenne de ratios
+
+    MEASURE '_Mesures'[Unites vendues] =
+        SUM ( fait_ventes[quantite] )
+
+    MEASURE '_Mesures'[Nb tickets] =
+        DISTINCTCOUNT ( fait_ventes[ticket_id] )
+
+    MEASURE '_Mesures'[Panier moyen] =
+        DIVIDE ( [CA HT], [Nb tickets] )
+
+    MEASURE '_Mesures'[Nb references actives] =
+        CALCULATE (
+            DISTINCTCOUNT ( fait_ventes[produit_id] ),
+            fait_ventes[quantite] > 0
+        )
+
+    MEASURE '_Mesures'[Nb magasins actifs] =
+        DISTINCTCOUNT ( fait_ventes[magasin_id] )
+
+    MEASURE '_Mesures'[CA net des retours] =
+        CALCULATE ( [CA HT], fait_ventes[flag_retour] = 0 )
+            + CALCULATE ( [CA HT], fait_ventes[flag_retour] = 1 )   // les retours sont deja negatifs
+
+    MEASURE '_Mesures'[Taux de retour %] =
+        DIVIDE (
+            -CALCULATE ( SUM ( fait_ventes[quantite] ), fait_ventes[flag_retour] = 1 ),
+            CALCULATE ( SUM ( fait_ventes[quantite] ), fait_ventes[flag_retour] = 0 )
+        )
+
+    MEASURE '_Mesures'[Nb occurrences du mois] =
+        CALCULATE (
+            DISTINCTCOUNT ( dim_date[annee] ),
+            ALLEXCEPT ( dim_date, dim_date[mois] )
+        )
+
+    MEASURE '_Mesures'[CA moyen par occurrence de mois] =
+        DIVIDE ( [CA HT], [Nb occurrences du mois] )
+
+    MEASURE '_Mesures'[Indice saisonnier] =
+        VAR MoisCourant = [CA moyen par occurrence de mois]
+        VAR MoyenneTousMois =
+            AVERAGEX (
+                VALUES ( dim_date[mois] ),
+                CALCULATE (
+                    DIVIDE ( [CA HT], [Nb occurrences du mois] ),
+                    ALLSELECTED ( dim_date[mois] ),
+                    VALUES ( dim_date[mois] )
+                )
+            )
+        RETURN
+            DIVIDE ( MoisCourant, MoyenneTousMois ) * 100      // 100 = mois moyen
+
+    MEASURE '_Mesures'[Ecart a la saison] =
+        [Indice saisonnier] - 100
+
+    MEASURE '_Mesures'[CA moyen journalier] =
+        VAR NbJours = CALCULATE ( COUNTROWS ( dim_date ), fait_ventes )
+        RETURN DIVIDE ( [CA HT], NbJours )
+
+    MEASURE '_Mesures'[Part du mois dans l'annee %] =
+        VAR MoisNormalise = [CA moyen par occurrence de mois]
+        VAR TotalAnnuel =
+            SUMX (
+                ALL ( dim_date[mois] ),
+                CALCULATE ( DIVIDE ( [CA HT], [Nb occurrences du mois] ) )
+            )
+        RETURN DIVIDE ( MoisNormalise, TotalAnnuel )
+
+    MEASURE '_Mesures'[CA N-1] =
+        VAR PeriodeN1 = CALCULATE ( [CA HT], DATEADD ( dim_date[date], -12, MONTH ) )
+        VAR HistoriqueDisponible =
+            CALCULATE (
+                MIN ( dim_date[date] ),
+                ALL ( dim_date ),
+                fait_ventes
+            )
+        VAR DebutPeriode = MIN ( dim_date[date] )
+        RETURN
+            IF (
+                EDATE ( DebutPeriode, -12 ) >= HistoriqueDisponible,
+                PeriodeN1,
+                BLANK ()
+            )
+
+    MEASURE '_Mesures'[Evolution CA YoY %] =
+        VAR N1 = [CA N-1]
+        RETURN IF ( NOT ISBLANK ( N1 ), DIVIDE ( [CA HT] - N1, N1 ) )
+
+    MEASURE '_Mesures'[Marge N-1] =
+        VAR M = CALCULATE ( [Marge HT], DATEADD ( dim_date[date], -12, MONTH ) )
+        RETURN IF ( NOT ISBLANK ( [CA N-1] ), M )
+
+    MEASURE '_Mesures'[Evolution taux de marge (pts)] =
+        VAR TxN1 = DIVIDE ( [Marge N-1], [CA N-1] )
+        RETURN IF ( NOT ISBLANK ( TxN1 ), ( [Taux de marge %] - TxN1 ) * 100 )
+
+    MEASURE '_Mesures'[CA cumul annuel (YTD)] =
+        TOTALYTD ( [CA HT], dim_date[date] )
+
+    MEASURE '_Mesures'[Moyenne mobile 3 mois] =
+        AVERAGEX (
+            DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH ),
+            [CA moyen journalier]
+        )
+
+    MEASURE '_Mesures'[Message historique] =
+        IF (
+            ISBLANK ( [CA N-1] ),
+            "Comparaison N-1 indisponible : historique limite a 18 mois",
+            BLANK ()
+        )
+
+    MEASURE '_Mesures'[Part du CA %] =
+        DIVIDE ( [CA HT], CALCULATE ( [CA HT], ALLSELECTED ( dim_produit ) ) )
+
+    MEASURE '_Mesures'[Part de la marge %] =
+        DIVIDE ( [Marge HT], CALCULATE ( [Marge HT], ALLSELECTED ( dim_produit ) ) )
+
+    MEASURE '_Mesures'[Indice de contribution marge] =
+        // > 1 : la categorie pese plus dans la marge que dans le CA
+        DIVIDE ( [Part de la marge %], [Part du CA %] )
+
+    MEASURE '_Mesures'[Taux de marge reseau] =
+        CALCULATE ( [Taux de marge %], ALLSELECTED ( dim_produit ), ALLSELECTED ( dim_magasin ) )
+
+    MEASURE '_Mesures'[Ecart de marge vs reseau (pts)] =
+        ( [Taux de marge %] - [Taux de marge reseau] ) * 100
+
+    MEASURE '_Mesures'[Effet mix (pts)] =
+        VAR TxReseau = [Taux de marge reseau]
+        VAR PartCA    = [Part du CA %]
+        VAR TxCateg   = [Taux de marge %]
+        RETURN ( TxCateg - TxReseau ) * PartCA * 100
+
+    MEASURE '_Mesures'[CA promo] =
+        CALCULATE ( [CA HT], fait_ventes[flag_promo] = 1 )
+
+    MEASURE '_Mesures'[Marge promo] =
+        CALCULATE ( [Marge HT], fait_ventes[flag_promo] = 1 )
+
+    MEASURE '_Mesures'[Taux de marge promo %] =
+        DIVIDE ( [Marge promo], [CA promo] )
+
+    MEASURE '_Mesures'[Taux de marge hors promo %] =
+        DIVIDE (
+            CALCULATE ( [Marge HT], fait_ventes[flag_promo] = 0 ),
+            CALCULATE ( [CA HT],    fait_ventes[flag_promo] = 0 )
+        )
+
+    MEASURE '_Mesures'[Part du CA en promo %] =
+        DIVIDE ( [CA promo], [CA HT] )
+
+    MEASURE '_Mesures'[Investissement promo] =
+        SUM ( fait_ventes[montant_remise] )
+
+    MEASURE '_Mesures'[Destruction de marge promo] =
+        // marge qui aurait ete degagee au tarif, moins la marge reelle en promo
+        VAR MargeTheorique =
+            CALCULATE (
+                SUMX ( fait_ventes, fait_ventes[ca_tarif_ht] - fait_ventes[cout_ht] ),
+                fait_ventes[flag_promo] = 1
+            )
+        RETURN MargeTheorique - [Marge promo]
+
+    MEASURE '_Mesures'[Promo rentable ?] =
+        IF ( [Taux de marge promo %] < 0, "Destructrice",
+            IF ( [Taux de marge promo %] < [Taux de marge hors promo %] * 0.5, "A revoir", "Acceptable" ) )
+
+    MEASURE '_Mesures'[Rang CA] =
+        IF (
+            HASONEVALUE ( dim_magasin[nom_magasin] ),
+            RANKX ( ALLSELECTED ( dim_magasin[nom_magasin] ), [CA HT],, DESC, DENSE )
+        )
+
+    MEASURE '_Mesures'[Surface totale] =
+        SUMX ( VALUES ( dim_magasin[magasin_id] ), MAX ( dim_magasin[surface_m2] ) )
+
+    MEASURE '_Mesures'[CA au m2] =
+        DIVIDE ( [CA HT], [Surface totale] )
+
+    MEASURE '_Mesures'[Rang densite] =
+        IF (
+            HASONEVALUE ( dim_magasin[nom_magasin] ),
+            RANKX ( ALLSELECTED ( dim_magasin[nom_magasin] ), [CA au m2],, DESC, DENSE )
+        )
+
+    MEASURE '_Mesures'[Rang marge] =
+        IF (
+            HASONEVALUE ( dim_magasin[nom_magasin] ),
+            RANKX ( ALLSELECTED ( dim_magasin[nom_magasin] ), [Taux de marge %],, DESC, DENSE )
+        )
+
+    MEASURE '_Mesures'[Ecart taille / efficacite] =
+        // positif = le magasin est plus gros que performant
+        [Rang densite] - [Rang CA]
+
+    MEASURE '_Mesures'[Diagnostic magasin] =
+        VAR EcartMarge = [Ecart de marge vs reseau (pts)]
+        VAR EcartDensite = [Ecart taille / efficacite]
+        RETURN
+        SWITCH (
+            TRUE (),
+            EcartMarge >= 0.5  && EcartDensite <= 0, "Reference - a dupliquer",
+            EcartMarge <  -0.5 && EcartDensite >  3, "Sous-performance structurelle",
+            EcartMarge <  -0.5,                      "Probleme de mix ou de promo",
+            EcartDensite > 3,                        "Surface sous-exploitee",
+            "Conforme au reseau"
+        )
+
+    MEASURE '_Mesures'[Contribution au CA reseau %] =
+        DIVIDE ( [CA HT], CALCULATE ( [CA HT], ALLSELECTED ( dim_magasin ) ) )
+
+    MEASURE '_Mesures'[CA cumule Pareto %] =
+        VAR MagCourant = SELECTEDVALUE ( dim_magasin[nom_magasin] )
+        VAR Table_ =
+            ADDCOLUMNS ( ALLSELECTED ( dim_magasin[nom_magasin] ), "@ca", [CA HT] )
+        VAR CAMagCourant = [CA HT]
+        VAR CumulSup = SUMX ( FILTER ( Table_, [@ca] >= CAMagCourant ), [@ca] )
+        VAR Total = SUMX ( Table_, [@ca] )
+        RETURN DIVIDE ( CumulSup, Total )
+
+    MEASURE '_Mesures'[Rotation mensuelle par magasin] =
+        VAR NbMois = DISTINCTCOUNT ( dim_date[annee_mois] )
+        VAR NbMag  = [Nb magasins actifs]
+        RETURN DIVIDE ( [Unites vendues], NbMois * NbMag )
+
+    MEASURE '_Mesures'[Mediane rotation reseau] =
+        MEDIANX (
+            ALLSELECTED ( dim_produit[produit_id] ),
+            [Rotation mensuelle par magasin]
+        )
+
+    MEASURE '_Mesures'[Mediane taux de marge reseau] =
+        MEDIANX (
+            ALLSELECTED ( dim_produit[produit_id] ),
+            [Taux de marge %]
+        )
+
+    MEASURE '_Mesures'[Quadrant assortiment] =
+        VAR Rot   = [Rotation mensuelle par magasin]
+        VAR Tx    = [Taux de marge %]
+        VAR SeuilR = [Mediane rotation reseau]
+        VAR SeuilT = [Mediane taux de marge reseau]
+        RETURN
+        SWITCH (
+            TRUE (),
+            ISBLANK ( Rot ), BLANK (),
+            Rot <  SeuilR && Tx <  SeuilT, "A - Delister",
+            Rot <  SeuilR && Tx >= SeuilT, "B - Niche",
+            Rot >= SeuilR && Tx <  SeuilT, "C - Trafic",
+            "D - Developper"
+        )
+
+    MEASURE '_Mesures'[CA du quadrant A] =
+        CALCULATE (
+            [CA HT],
+            FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Delister" )
+        )
+
+    MEASURE '_Mesures'[Nb SKU a delister] =
+        COUNTROWS (
+            FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Delister" )
+        )
+
+    MEASURE '_Mesures'[Marge liberee si delistage] =
+        // hypothese de transfert de la demande parametrable par un slicer de valeurs
+        VAR Transfert = SELECTEDVALUE ( param_Transfert[Taux], 0.7 )
+        VAR CA_A      = [CA du quadrant A]
+        VAR Marge_A   =
+            CALCULATE (
+                [Marge HT],
+                FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Delister" )
+            )
+        VAR TxRemplacement =
+            CALCULATE (
+                [Taux de marge %],
+                FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "D - Developper" )
+            )
+        RETURN CA_A * Transfert * TxRemplacement - Marge_A
+
+    MEASURE '_Mesures'[Seuil de transfert rentable %] =
+        // en dessous de ce taux de report de la demande, le delistage detruit de la marge
+        VAR Marge_A =
+            CALCULATE (
+                [Marge HT],
+                FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Delister" )
+            )
+        VAR TxRemplacement =
+            CALCULATE (
+                [Taux de marge %],
+                FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "D - Developper" )
+            )
+        RETURN DIVIDE ( Marge_A, [CA du quadrant A] * TxRemplacement )
+
+    MEASURE '_Mesures'[Concentration CA - top 20% SKU] =
+        VAR NbSKU = DISTINCTCOUNT ( dim_produit[produit_id] )
+        VAR Top20 = ROUNDUP ( NbSKU * 0.2, 0 )
+        VAR TableSKU = ADDCOLUMNS ( ALLSELECTED ( dim_produit[produit_id] ), "@ca", [CA HT] )
+        VAR CATop = SUMX ( TOPN ( Top20, TableSKU, [@ca], DESC ), [@ca] )
+        RETURN DIVIDE ( CATop, SUMX ( TableSKU, [@ca] ) )
+
+    MEASURE '_Mesures'[Part categorie dans le magasin %] =
+        DIVIDE (
+            [CA HT],
+            CALCULATE ( [CA HT], ALLSELECTED ( dim_produit[categorie] ) )
+        )
+
+    MEASURE '_Mesures'[Part categorie dans le reseau %] =
+        VAR CategCourante = [CA HT]
+        RETURN
+            DIVIDE (
+                CALCULATE ( [CA HT], ALLSELECTED ( dim_magasin ) ),
+                CALCULATE ( [CA HT], ALLSELECTED ( dim_magasin ), ALLSELECTED ( dim_produit[categorie] ) )
+            )
+
+    MEASURE '_Mesures'[Ecart de mix (pts)] =
+        ( [Part categorie dans le magasin %] - [Part categorie dans le reseau %] ) * 100
+
+    MEASURE '_Mesures'[Statut de mix] =
+        VAR E = [Ecart de mix (pts)]
+        RETURN
+        SWITCH (
+            TRUE (),
+            E < -3, "Sous-represente - opportunite a tester",
+            E >  3, "Sur-represente - signature locale",
+            "Conforme"
+        )
+
+    MEASURE '_Mesures'[CA potentiel si alignement reseau] =
+        VAR CAMagasin = CALCULATE ( [CA HT], ALLSELECTED ( dim_produit[categorie] ) )
+        VAR PartReseau = [Part categorie dans le reseau %]
+        RETURN MAX ( 0, CAMagasin * PartReseau - [CA HT] )
+
+    MEASURE '_Mesures'[Titre dynamique] =
+        VAR NbMag = [Nb magasins actifs]
+        VAR Periode =
+            FORMAT ( MIN ( dim_date[date] ), "MMM yyyy" ) & " - " & FORMAT ( MAX ( dim_date[date] ), "MMM yyyy" )
+        RETURN "Performance de " & NbMag & " magasins | " & Periode
+
+    MEASURE '_Mesures'[Couleur ecart marge] =
+        VAR E = [Ecart de marge vs reseau (pts)]
+        RETURN IF ( E >= 0, "#1F7A5A", "#B3452F" )
+
+    MEASURE '_Mesures'[KPI marge - etat] =
+        SWITCH (
+            TRUE (),
+            [Taux de marge %] >= 0.28, 1,
+            [Taux de marge %] >= 0.22, 0,
+            -1
+        )
+
+EVALUATE
+{ 1 }

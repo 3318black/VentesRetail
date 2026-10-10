@@ -1,0 +1,438 @@
+produit_id,libelle_produit,categorie,sous_categorie,marque,prix_vente_ht,cout_achat_ht,profil_saison
+SKU0001,Cremerie Nationale C 01,Frais,Cremerie,Nationale C,2.27,1.8542,plat
+SKU0002,Cremerie Nationale B 02,Frais,Cremerie,Nationale B,1.89,1.6968,plat
+SKU0003,Cremerie Nationale C 03,Frais,Cremerie,Nationale C,2.78,2.3412,plat
+SKU0004,Cremerie Nationale A 04,Frais,Cremerie,Nationale A,4.83,4.1003,plat
+SKU0005,Cremerie Nationale B 05,Frais,Cremerie,Nationale B,4.48,3.7604,plat
+SKU0006,Cremerie MDD Premium 06,Frais,Cremerie,MDD Premium,3.73,3.0356,plat
+SKU0007,Cremerie Nationale C 07,Frais,Cremerie,Nationale C,3.0,2.5431,plat
+SKU0008,Cremerie Nationale A 08,Frais,Cremerie,Nationale A,5.32,4.68,plat
+SKU0009,Cremerie Nationale C 09,Frais,Cremerie,Nationale C,2.75,2.2661,plat
+SKU0010,Cremerie MDD Eco 10,Frais,Cremerie,MDD Eco,2.59,2.0404,plat
+SKU0011,Cremerie Nationale C 11,Frais,Cremerie,Nationale C,2.71,2.3265,plat
+SKU0012,Cremerie Nationale A 12,Frais,Cremerie,Nationale A,4.49,3.7597,plat
+SKU0013,Cremerie MDD Eco 13,Frais,Cremerie,MDD Eco,1.82,1.5092,plat
+SKU0014,Cremerie Nationale B 14,Frais,Cremerie,Nationale B,4.02,3.3642,plat
+SKU0015,Cremerie Nationale C 15,Frais,Cremerie,Nationale C,3.24,2.7143,plat
+SKU0016,Cremerie MDD Premium 16,Frais,Cremerie,MDD Premium,4.29,3.324,plat
+SKU0017,Cremerie MDD Premium 17,Frais,Cremerie,MDD Premium,3.42,2.6425,plat
+SKU0018,Cremerie Nationale B 18,Frais,Cremerie,Nationale B,2.17,1.8778,plat
+SKU0019,Cremerie Nationale A 19,Frais,Cremerie,Nationale A,3.16,2.7924,plat
+SKU0020,Cremerie MDD Eco 20,Frais,Cremerie,MDD Eco,1.81,1.3938,plat
+SKU0021,Cremerie Nationale B 21,Frais,Cremerie,Nationale B,2.97,2.5228,plat
+SKU0022,Cremerie Nationale B 22,Frais,Cremerie,Nationale B,3.98,3.2979,plat
+SKU0023,Boucherie MDD Eco 01,Frais,Boucherie,MDD Eco,6.01,4.8482,ete
+SKU0024,Boucherie Nationale A 02,Frais,Boucherie,Nationale A,7.84,7.4088,ete
+SKU0025,Boucherie MDD Eco 03,Frais,Boucherie,MDD Eco,7.86,6.5262,ete
+SKU0026,Boucherie Nationale B 04,Frais,Boucherie,Nationale B,8.6,7.5901,ete
+SKU0027,Boucherie Nationale B 05,Frais,Boucherie,Nationale B,8.89,7.7585,ete
+SKU0028,Boucherie MDD Eco 06,Frais,Boucherie,MDD Eco,6.18,5.2382,ete
+SKU0029,Boucherie Nationale B 07,Frais,Boucherie,Nationale B,11.11,10.0356,ete
+SKU0030,Boucherie Nationale A 08,Frais,Boucherie,Nationale A,12.83,11.4555,ete
+SKU0031,Boucherie Nationale A 09,Frais,Boucherie,Nationale A,10.91,10.0543,ete
+SKU0032,Boucherie Nationale B 10,Frais,Boucherie,Nationale B,6.04,5.6508,ete
+SKU0033,Boucherie MDD Eco 11,Frais,Boucherie,MDD Eco,5.17,4.2487,ete
+SKU0034,Boucherie Nationale B 12,Frais,Boucherie,Nationale B,8.72,7.3678,ete
+SKU0035,Boucherie Nationale C 13,Frais,Boucherie,Nationale C,11.1,10.05,ete
+SKU0036,Boucherie MDD Premium 14,Frais,Boucherie,MDD Premium,7.65,6.3219,ete
+SKU0037,Boucherie Nationale A 15,Frais,Boucherie,Nationale A,6.91,6.1725,ete
+SKU0038,Boucherie Nationale B 16,Frais,Boucherie,Nationale B,8.2,7.6713,ete
+SKU0039,Boucherie Nationale C 17,Frais,Boucherie,Nationale C,7.78,6.7447,ete
+SKU0040,Boucherie Nationale B 18,Frais,Boucherie,Nationale B,15.17,13.5877,ete
+SKU0041,Fruits & Legumes MDD Eco 01,Frais,Fruits & Legumes,MDD Eco,1.97,1.4746,ete
+SKU0042,Fruits & Legumes Nationale A 02,Frais,Fruits & Legumes,Nationale A,3.88,3.1685,ete
+SKU0043,Fruits & Legumes MDD Eco 03,Frais,Fruits & Legumes,MDD Eco,1.34,1.0411,ete
+SKU0044,Fruits & Legumes Regionale 04,Frais,Fruits & Legumes,Regionale,2.56,2.1018,ete
+SKU0045,Fruits & Legumes Nationale B 05,Frais,Fruits & Legumes,Nationale B,2.49,2.1343,ete
+SKU0046,Fruits & Legumes Nationale A 06,Frais,Fruits & Legumes,Nationale A,3.35,2.6825,ete
+SKU0047,Fruits & Legumes Nationale A 07,Frais,Fruits & Legumes,Nationale A,6.94,5.6542,ete
+SKU0048,Fruits & Legumes Nationale B 08,Frais,Fruits & Legumes,Nationale B,1.46,1.1677,ete
+SKU0049,Fruits & Legumes Nationale A 09,Frais,Fruits & Legumes,Nationale A,2.73,2.3167,ete
+SKU0050,Fruits & Legumes MDD Eco 10,Frais,Fruits & Legumes,MDD Eco,2.52,1.8916,ete
+SKU0051,Fruits & Legumes MDD Eco 11,Frais,Fruits & Legumes,MDD Eco,1.4,1.1355,ete
+SKU0052,Fruits & Legumes Nationale B 12,Frais,Fruits & Legumes,Nationale B,2.61,1.9582,ete
+SKU0053,Fruits & Legumes Nationale C 13,Frais,Fruits & Legumes,Nationale C,3.25,2.6386,ete
+SKU0054,Fruits & Legumes MDD Premium 14,Frais,Fruits & Legumes,MDD Premium,2.08,1.5807,ete
+SKU0055,Fruits & Legumes Nationale A 15,Frais,Fruits & Legumes,Nationale A,2.44,1.9538,ete
+SKU0056,Fruits & Legumes Nationale A 16,Frais,Fruits & Legumes,Nationale A,3.98,3.2465,ete
+SKU0057,Fruits & Legumes Nationale A 17,Frais,Fruits & Legumes,Nationale A,3.03,2.5755,ete
+SKU0058,Fruits & Legumes MDD Eco 18,Frais,Fruits & Legumes,MDD Eco,1.65,1.3138,ete
+SKU0059,Fruits & Legumes Regionale 19,Frais,Fruits & Legumes,Regionale,3.0,2.1705,ete
+SKU0060,Fruits & Legumes Nationale C 20,Frais,Fruits & Legumes,Nationale C,2.39,1.8785,ete
+SKU0061,Fruits & Legumes Nationale A 21,Frais,Fruits & Legumes,Nationale A,3.26,2.7448,ete
+SKU0062,Fruits & Legumes Nationale A 22,Frais,Fruits & Legumes,Nationale A,3.46,2.6909,ete
+SKU0063,Fruits & Legumes MDD Premium 23,Frais,Fruits & Legumes,MDD Premium,1.94,1.5154,ete
+SKU0064,Fruits & Legumes MDD Eco 24,Frais,Fruits & Legumes,MDD Eco,3.03,2.308,ete
+SKU0065,Fruits & Legumes MDD Eco 25,Frais,Fruits & Legumes,MDD Eco,2.82,2.2344,ete
+SKU0066,Fruits & Legumes Nationale A 26,Frais,Fruits & Legumes,Nationale A,3.67,3.088,ete
+SKU0067,Traiteur Nationale A 01,Frais,Traiteur,Nationale A,7.21,5.7021,fetes
+SKU0068,Traiteur MDD Premium 02,Frais,Traiteur,MDD Premium,6.89,4.7427,fetes
+SKU0069,Traiteur MDD Eco 03,Frais,Traiteur,MDD Eco,4.55,3.4454,fetes
+SKU0070,Traiteur Nationale B 04,Frais,Traiteur,Nationale B,5.1,4.0455,fetes
+SKU0071,Traiteur Nationale B 05,Frais,Traiteur,Nationale B,4.5,3.5154,fetes
+SKU0072,Traiteur MDD Eco 06,Frais,Traiteur,MDD Eco,5.28,3.9356,fetes
+SKU0073,Traiteur Nationale A 07,Frais,Traiteur,Nationale A,10.0,7.8424,fetes
+SKU0074,Traiteur Regionale 08,Frais,Traiteur,Regionale,6.74,5.2044,fetes
+SKU0075,Traiteur MDD Eco 09,Frais,Traiteur,MDD Eco,4.93,3.5672,fetes
+SKU0076,Traiteur MDD Eco 10,Frais,Traiteur,MDD Eco,4.73,3.4144,fetes
+SKU0077,Traiteur Regionale 11,Frais,Traiteur,Regionale,11.91,9.2583,fetes
+SKU0078,Traiteur Nationale C 12,Frais,Traiteur,Nationale C,4.04,3.1855,fetes
+SKU0079,Traiteur MDD Eco 13,Frais,Traiteur,MDD Eco,6.46,4.8674,fetes
+SKU0080,Traiteur Nationale C 14,Frais,Traiteur,Nationale C,3.33,2.5786,fetes
+SKU0081,Conserves Nationale B 01,Epicerie salee,Conserves,Nationale B,1.85,1.5983,plat
+SKU0082,Conserves Nationale B 02,Epicerie salee,Conserves,Nationale B,1.31,1.1573,plat
+SKU0083,Conserves MDD Premium 03,Epicerie salee,Conserves,MDD Premium,1.54,1.2298,plat
+SKU0084,Conserves Nationale C 04,Epicerie salee,Conserves,Nationale C,4.5,3.8721,plat
+SKU0085,Conserves Nationale B 05,Epicerie salee,Conserves,Nationale B,2.36,1.836,plat
+SKU0086,Conserves Nationale A 06,Epicerie salee,Conserves,Nationale A,2.31,1.9153,plat
+SKU0087,Conserves MDD Eco 07,Epicerie salee,Conserves,MDD Eco,1.36,1.0698,plat
+SKU0088,Conserves MDD Eco 08,Epicerie salee,Conserves,MDD Eco,1.41,1.1153,plat
+SKU0089,Conserves MDD Eco 09,Epicerie salee,Conserves,MDD Eco,1.29,0.989,plat
+SKU0090,Conserves Nationale B 10,Epicerie salee,Conserves,Nationale B,2.24,1.8444,plat
+SKU0091,Conserves Nationale A 11,Epicerie salee,Conserves,Nationale A,2.48,2.179,plat
+SKU0092,Conserves MDD Eco 12,Epicerie salee,Conserves,MDD Eco,1.47,1.0483,plat
+SKU0093,Conserves Nationale B 13,Epicerie salee,Conserves,Nationale B,2.39,2.0558,plat
+SKU0094,Conserves Nationale A 14,Epicerie salee,Conserves,Nationale A,2.67,2.3803,plat
+SKU0095,Conserves Nationale C 15,Epicerie salee,Conserves,Nationale C,2.15,1.7328,plat
+SKU0096,Conserves MDD Eco 16,Epicerie salee,Conserves,MDD Eco,1.96,1.5037,plat
+SKU0097,Conserves Regionale 17,Epicerie salee,Conserves,Regionale,2.02,1.6025,plat
+SKU0098,Conserves Nationale B 18,Epicerie salee,Conserves,Nationale B,1.97,1.6517,plat
+SKU0099,Conserves Nationale A 19,Epicerie salee,Conserves,Nationale A,2.59,2.0882,plat
+SKU0100,Conserves Nationale A 20,Epicerie salee,Conserves,Nationale A,2.32,1.9696,plat
+SKU0101,Pates & Riz MDD Premium 01,Epicerie salee,Pates & Riz,MDD Premium,2.27,1.9372,hiver
+SKU0102,Pates & Riz Nationale A 02,Epicerie salee,Pates & Riz,Nationale A,4.59,4.3073,hiver
+SKU0103,Pates & Riz Nationale A 03,Epicerie salee,Pates & Riz,Nationale A,2.58,2.2957,hiver
+SKU0104,Pates & Riz Nationale B 04,Epicerie salee,Pates & Riz,Nationale B,2.23,1.84,hiver
+SKU0105,Pates & Riz Regionale 05,Epicerie salee,Pates & Riz,Regionale,4.29,3.4155,hiver
+SKU0106,Pates & Riz Nationale A 06,Epicerie salee,Pates & Riz,Nationale A,4.61,4.026,hiver
+SKU0107,Pates & Riz Nationale C 07,Epicerie salee,Pates & Riz,Nationale C,2.1,1.7905,hiver
+SKU0108,Pates & Riz MDD Premium 08,Epicerie salee,Pates & Riz,MDD Premium,3.32,2.7698,hiver
+SKU0109,Pates & Riz Nationale B 09,Epicerie salee,Pates & Riz,Nationale B,2.32,1.9241,hiver
+SKU0110,Pates & Riz MDD Eco 10,Epicerie salee,Pates & Riz,MDD Eco,2.88,2.2783,hiver
+SKU0111,Pates & Riz Regionale 11,Epicerie salee,Pates & Riz,Regionale,2.59,2.2628,hiver
+SKU0112,Pates & Riz Nationale C 12,Epicerie salee,Pates & Riz,Nationale C,3.48,2.9015,hiver
+SKU0113,Pates & Riz Nationale C 13,Epicerie salee,Pates & Riz,Nationale C,1.72,1.4684,hiver
+SKU0114,Pates & Riz Nationale B 14,Epicerie salee,Pates & Riz,Nationale B,2.03,1.7411,hiver
+SKU0115,Pates & Riz Nationale B 15,Epicerie salee,Pates & Riz,Nationale B,2.9,2.7365,hiver
+SKU0116,Pates & Riz Nationale A 16,Epicerie salee,Pates & Riz,Nationale A,2.89,2.5263,hiver
+SKU0117,Apero Nationale A 01,Epicerie salee,Apero,Nationale A,2.19,1.7557,ete
+SKU0118,Apero MDD Eco 02,Epicerie salee,Apero,MDD Eco,1.53,1.0112,ete
+SKU0119,Apero Nationale B 03,Epicerie salee,Apero,Nationale B,4.27,3.3359,ete
+SKU0120,Apero Nationale B 04,Epicerie salee,Apero,Nationale B,4.54,3.4264,ete
+SKU0121,Apero Nationale C 05,Epicerie salee,Apero,Nationale C,3.38,2.6286,ete
+SKU0122,Apero Nationale A 06,Epicerie salee,Apero,Nationale A,3.73,2.8704,ete
+SKU0123,Apero Regionale 07,Epicerie salee,Apero,Regionale,2.7,1.9805,ete
+SKU0124,Apero Nationale B 08,Epicerie salee,Apero,Nationale B,2.73,2.1554,ete
+SKU0125,Apero Nationale C 09,Epicerie salee,Apero,Nationale C,3.97,2.9728,ete
+SKU0126,Apero Regionale 10,Epicerie salee,Apero,Regionale,4.61,3.2345,ete
+SKU0127,Apero MDD Eco 11,Epicerie salee,Apero,MDD Eco,4.56,3.2666,ete
+SKU0128,Apero MDD Eco 12,Epicerie salee,Apero,MDD Eco,3.72,2.6959,ete
+SKU0129,Apero MDD Eco 13,Epicerie salee,Apero,MDD Eco,3.43,2.6153,ete
+SKU0130,Apero MDD Premium 14,Epicerie salee,Apero,MDD Premium,2.21,1.5824,ete
+SKU0131,Apero Nationale A 15,Epicerie salee,Apero,Nationale A,4.51,3.4866,ete
+SKU0132,Apero MDD Eco 16,Epicerie salee,Apero,MDD Eco,1.24,0.8777,ete
+SKU0133,Apero MDD Premium 17,Epicerie salee,Apero,MDD Premium,3.94,2.6265,ete
+SKU0134,Apero Regionale 18,Epicerie salee,Apero,Regionale,3.02,2.189,ete
+SKU0135,Biscuits MDD Eco 01,Epicerie sucree,Biscuits,MDD Eco,2.15,1.559,plat
+SKU0136,Biscuits MDD Premium 02,Epicerie sucree,Biscuits,MDD Premium,2.8,2.0057,plat
+SKU0137,Biscuits MDD Premium 03,Epicerie sucree,Biscuits,MDD Premium,2.63,1.8557,plat
+SKU0138,Biscuits MDD Eco 04,Epicerie sucree,Biscuits,MDD Eco,1.95,1.3947,plat
+SKU0139,Biscuits Nationale B 05,Epicerie sucree,Biscuits,Nationale B,1.99,1.6802,plat
+SKU0140,Biscuits Nationale C 06,Epicerie sucree,Biscuits,Nationale C,2.2,1.6664,plat
+SKU0141,Biscuits Regionale 07,Epicerie sucree,Biscuits,Regionale,3.26,2.3682,plat
+SKU0142,Biscuits Nationale C 08,Epicerie sucree,Biscuits,Nationale C,2.61,1.925,plat
+SKU0143,Biscuits Nationale B 09,Epicerie sucree,Biscuits,Nationale B,2.26,1.8419,plat
+SKU0144,Biscuits Nationale B 10,Epicerie sucree,Biscuits,Nationale B,2.23,1.8001,plat
+SKU0145,Biscuits Nationale B 11,Epicerie sucree,Biscuits,Nationale B,4.62,3.8855,plat
+SKU0146,Biscuits MDD Eco 12,Epicerie sucree,Biscuits,MDD Eco,1.51,1.0977,plat
+SKU0147,Biscuits Nationale C 13,Epicerie sucree,Biscuits,Nationale C,1.59,1.195,plat
+SKU0148,Biscuits MDD Eco 14,Epicerie sucree,Biscuits,MDD Eco,1.74,1.3535,plat
+SKU0149,Biscuits Nationale A 15,Epicerie sucree,Biscuits,Nationale A,3.72,3.0558,plat
+SKU0150,Biscuits Nationale B 16,Epicerie sucree,Biscuits,Nationale B,3.16,2.3757,plat
+SKU0151,Biscuits Nationale A 17,Epicerie sucree,Biscuits,Nationale A,2.18,1.7004,plat
+SKU0152,Biscuits Nationale B 18,Epicerie sucree,Biscuits,Nationale B,3.9,3.0527,plat
+SKU0153,Biscuits Nationale A 19,Epicerie sucree,Biscuits,Nationale A,3.64,2.733,plat
+SKU0154,Biscuits MDD Eco 20,Epicerie sucree,Biscuits,MDD Eco,2.06,1.5189,plat
+SKU0155,Biscuits Nationale A 21,Epicerie sucree,Biscuits,Nationale A,2.61,2.099,plat
+SKU0156,Biscuits Nationale B 22,Epicerie sucree,Biscuits,Nationale B,3.12,2.5675,plat
+SKU0157,Biscuits MDD Premium 23,Epicerie sucree,Biscuits,MDD Premium,1.65,1.2535,plat
+SKU0158,Biscuits MDD Eco 24,Epicerie sucree,Biscuits,MDD Eco,1.86,1.2623,plat
+SKU0159,Chocolat MDD Premium 01,Epicerie sucree,Chocolat,MDD Premium,3.29,2.2751,fetes
+SKU0160,Chocolat Nationale B 02,Epicerie sucree,Chocolat,Nationale B,3.86,2.9702,fetes
+SKU0161,Chocolat Nationale A 03,Epicerie sucree,Chocolat,Nationale A,4.4,3.3453,fetes
+SKU0162,Chocolat Nationale A 04,Epicerie sucree,Chocolat,Nationale A,4.85,3.4419,fetes
+SKU0163,Chocolat Nationale A 05,Epicerie sucree,Chocolat,Nationale A,7.23,5.7289,fetes
+SKU0164,Chocolat Regionale 06,Epicerie sucree,Chocolat,Regionale,4.44,3.3221,fetes
+SKU0165,Chocolat Nationale C 07,Epicerie sucree,Chocolat,Nationale C,4.39,3.4703,fetes
+SKU0166,Chocolat Nationale A 08,Epicerie sucree,Chocolat,Nationale A,5.74,4.4395,fetes
+SKU0167,Chocolat Nationale C 09,Epicerie sucree,Chocolat,Nationale C,4.32,3.3344,fetes
+SKU0168,Chocolat Nationale A 10,Epicerie sucree,Chocolat,Nationale A,4.44,3.3945,fetes
+SKU0169,Chocolat Nationale C 11,Epicerie sucree,Chocolat,Nationale C,3.55,2.9397,fetes
+SKU0170,Chocolat Nationale C 12,Epicerie sucree,Chocolat,Nationale C,5.71,4.1846,fetes
+SKU0171,Chocolat Nationale B 13,Epicerie sucree,Chocolat,Nationale B,2.75,2.4019,fetes
+SKU0172,Chocolat Regionale 14,Epicerie sucree,Chocolat,Regionale,8.88,6.4668,fetes
+SKU0173,Chocolat Nationale A 15,Epicerie sucree,Chocolat,Nationale A,5.51,4.6665,fetes
+SKU0174,Chocolat Nationale A 16,Epicerie sucree,Chocolat,Nationale A,4.97,3.9673,fetes
+SKU0175,Chocolat MDD Premium 17,Epicerie sucree,Chocolat,MDD Premium,4.74,3.2277,fetes
+SKU0176,Chocolat MDD Eco 18,Epicerie sucree,Chocolat,MDD Eco,3.8,2.5424,fetes
+SKU0177,Chocolat Nationale B 19,Epicerie sucree,Chocolat,Nationale B,3.26,2.3848,fetes
+SKU0178,Chocolat MDD Eco 20,Epicerie sucree,Chocolat,MDD Eco,4.37,3.2225,fetes
+SKU0179,Petit-dejeuner MDD Eco 01,Epicerie sucree,Petit-dejeuner,MDD Eco,2.69,2.0457,hiver
+SKU0180,Petit-dejeuner Nationale A 02,Epicerie sucree,Petit-dejeuner,Nationale A,3.84,3.351,hiver
+SKU0181,Petit-dejeuner Regionale 03,Epicerie sucree,Petit-dejeuner,Regionale,4.49,3.7737,hiver
+SKU0182,Petit-dejeuner MDD Premium 04,Epicerie sucree,Petit-dejeuner,MDD Premium,3.25,2.3118,hiver
+SKU0183,Petit-dejeuner Nationale A 05,Epicerie sucree,Petit-dejeuner,Nationale A,3.41,3.0596,hiver
+SKU0184,Petit-dejeuner Nationale C 06,Epicerie sucree,Petit-dejeuner,Nationale C,3.67,2.9893,hiver
+SKU0185,Petit-dejeuner Nationale B 07,Epicerie sucree,Petit-dejeuner,Nationale B,3.51,2.861,hiver
+SKU0186,Petit-dejeuner Nationale A 08,Epicerie sucree,Petit-dejeuner,Nationale A,5.18,4.2462,hiver
+SKU0187,Petit-dejeuner Nationale C 09,Epicerie sucree,Petit-dejeuner,Nationale C,4.0,3.1953,hiver
+SKU0188,Petit-dejeuner Nationale C 10,Epicerie sucree,Petit-dejeuner,Nationale C,3.34,2.7346,hiver
+SKU0189,Petit-dejeuner Nationale B 11,Epicerie sucree,Petit-dejeuner,Nationale B,2.75,2.3729,hiver
+SKU0190,Petit-dejeuner Nationale A 12,Epicerie sucree,Petit-dejeuner,Nationale A,3.68,3.205,hiver
+SKU0191,Petit-dejeuner Nationale A 13,Epicerie sucree,Petit-dejeuner,Nationale A,4.66,3.914,hiver
+SKU0192,Petit-dejeuner MDD Eco 14,Epicerie sucree,Petit-dejeuner,MDD Eco,3.34,2.487,hiver
+SKU0193,Petit-dejeuner MDD Eco 15,Epicerie sucree,Petit-dejeuner,MDD Eco,2.16,1.6219,hiver
+SKU0194,Eaux & Softs Nationale A 01,Boissons,Eaux & Softs,Nationale A,1.26,1.1298,ete
+SKU0195,Eaux & Softs MDD Premium 02,Boissons,Eaux & Softs,MDD Premium,1.31,1.0424,ete
+SKU0196,Eaux & Softs Regionale 03,Boissons,Eaux & Softs,Regionale,2.56,2.0491,ete
+SKU0197,Eaux & Softs Nationale C 04,Boissons,Eaux & Softs,Nationale C,1.68,1.5808,ete
+SKU0198,Eaux & Softs Regionale 05,Boissons,Eaux & Softs,Regionale,1.62,1.4207,ete
+SKU0199,Eaux & Softs MDD Eco 06,Boissons,Eaux & Softs,MDD Eco,2.02,1.7385,ete
+SKU0200,Eaux & Softs Nationale B 07,Boissons,Eaux & Softs,Nationale B,1.74,1.4293,ete
+SKU0201,Eaux & Softs Regionale 08,Boissons,Eaux & Softs,Regionale,1.89,1.477,ete
+SKU0202,Eaux & Softs Nationale C 09,Boissons,Eaux & Softs,Nationale C,1.35,1.2365,ete
+SKU0203,Eaux & Softs MDD Eco 10,Boissons,Eaux & Softs,MDD Eco,1.02,0.8558,ete
+SKU0204,Eaux & Softs Regionale 11,Boissons,Eaux & Softs,Regionale,1.88,1.6923,ete
+SKU0205,Eaux & Softs Nationale A 12,Boissons,Eaux & Softs,Nationale A,1.61,1.3723,ete
+SKU0206,Eaux & Softs Nationale B 13,Boissons,Eaux & Softs,Nationale B,1.37,1.1737,ete
+SKU0207,Eaux & Softs Nationale C 14,Boissons,Eaux & Softs,Nationale C,1.72,1.5773,ete
+SKU0208,Eaux & Softs MDD Eco 15,Boissons,Eaux & Softs,MDD Eco,0.86,0.7001,ete
+SKU0209,Eaux & Softs Nationale B 16,Boissons,Eaux & Softs,Nationale B,1.85,1.6673,ete
+SKU0210,Eaux & Softs Nationale B 17,Boissons,Eaux & Softs,Nationale B,1.99,1.7246,ete
+SKU0211,Eaux & Softs MDD Premium 18,Boissons,Eaux & Softs,MDD Premium,2.52,2.0577,ete
+SKU0212,Eaux & Softs MDD Eco 19,Boissons,Eaux & Softs,MDD Eco,1.24,1.0444,ete
+SKU0213,Eaux & Softs MDD Eco 20,Boissons,Eaux & Softs,MDD Eco,0.99,0.827,ete
+SKU0214,Eaux & Softs Nationale B 21,Boissons,Eaux & Softs,Nationale B,1.22,1.1642,ete
+SKU0215,Eaux & Softs Nationale A 22,Boissons,Eaux & Softs,Nationale A,3.85,3.4949,ete
+SKU0216,Biere & Cidre Nationale B 01,Boissons,Biere & Cidre,Nationale B,3.93,3.2927,ete
+SKU0217,Biere & Cidre Nationale C 02,Boissons,Biere & Cidre,Nationale C,2.92,2.3245,ete
+SKU0218,Biere & Cidre Nationale A 03,Boissons,Biere & Cidre,Nationale A,3.26,2.6899,ete
+SKU0219,Biere & Cidre Regionale 04,Boissons,Biere & Cidre,Regionale,4.85,3.9117,ete
+SKU0220,Biere & Cidre MDD Eco 05,Boissons,Biere & Cidre,MDD Eco,3.59,2.9894,ete
+SKU0221,Biere & Cidre Nationale A 06,Boissons,Biere & Cidre,Nationale A,4.44,3.4953,ete
+SKU0222,Biere & Cidre MDD Eco 07,Boissons,Biere & Cidre,MDD Eco,4.82,3.914,ete
+SKU0223,Biere & Cidre MDD Premium 08,Boissons,Biere & Cidre,MDD Premium,4.82,3.7812,ete
+SKU0224,Biere & Cidre Nationale B 09,Boissons,Biere & Cidre,Nationale B,6.02,5.0513,ete
+SKU0225,Biere & Cidre Regionale 10,Boissons,Biere & Cidre,Regionale,4.6,3.7958,ete
+SKU0226,Biere & Cidre MDD Premium 11,Boissons,Biere & Cidre,MDD Premium,4.31,3.5001,ete
+SKU0227,Biere & Cidre Nationale A 12,Boissons,Biere & Cidre,Nationale A,5.67,4.9071,ete
+SKU0228,Biere & Cidre Nationale C 13,Boissons,Biere & Cidre,Nationale C,4.97,4.0069,ete
+SKU0229,Biere & Cidre MDD Premium 14,Boissons,Biere & Cidre,MDD Premium,3.05,2.2211,ete
+SKU0230,Biere & Cidre MDD Eco 15,Boissons,Biere & Cidre,MDD Eco,5.89,4.4866,ete
+SKU0231,Biere & Cidre Nationale C 16,Boissons,Biere & Cidre,Nationale C,3.81,3.0032,ete
+SKU0232,Biere & Cidre Nationale A 17,Boissons,Biere & Cidre,Nationale A,7.04,6.0924,ete
+SKU0233,Biere & Cidre Nationale C 18,Boissons,Biere & Cidre,Nationale C,3.47,2.8786,ete
+SKU0234,Vins & Spiritueux MDD Premium 01,Boissons,Vins & Spiritueux,MDD Premium,15.07,10.048,fetes
+SKU0235,Vins & Spiritueux Nationale B 02,Boissons,Vins & Spiritueux,Nationale B,10.41,8.1035,fetes
+SKU0236,Vins & Spiritueux Nationale A 03,Boissons,Vins & Spiritueux,Nationale A,17.72,15.6451,fetes
+SKU0237,Vins & Spiritueux MDD Eco 04,Boissons,Vins & Spiritueux,MDD Eco,6.65,5.4036,fetes
+SKU0238,Vins & Spiritueux MDD Eco 05,Boissons,Vins & Spiritueux,MDD Eco,6.41,4.7603,fetes
+SKU0239,Vins & Spiritueux Nationale A 06,Boissons,Vins & Spiritueux,Nationale A,12.67,10.676,fetes
+SKU0240,Vins & Spiritueux Nationale A 07,Boissons,Vins & Spiritueux,Nationale A,18.2,15.3027,fetes
+SKU0241,Vins & Spiritueux MDD Premium 08,Boissons,Vins & Spiritueux,MDD Premium,14.12,10.216,fetes
+SKU0242,Vins & Spiritueux Nationale A 09,Boissons,Vins & Spiritueux,Nationale A,13.52,10.6192,fetes
+SKU0243,Vins & Spiritueux Nationale C 10,Boissons,Vins & Spiritueux,Nationale C,10.89,8.522,fetes
+SKU0244,Vins & Spiritueux Nationale A 11,Boissons,Vins & Spiritueux,Nationale A,8.76,6.8851,fetes
+SKU0245,Vins & Spiritueux Nationale C 12,Boissons,Vins & Spiritueux,Nationale C,8.21,6.3937,fetes
+SKU0246,Vins & Spiritueux Nationale A 13,Boissons,Vins & Spiritueux,Nationale A,7.17,6.1518,fetes
+SKU0247,Vins & Spiritueux Nationale B 14,Boissons,Vins & Spiritueux,Nationale B,17.66,13.7655,fetes
+SKU0248,Vins & Spiritueux Regionale 15,Boissons,Vins & Spiritueux,Regionale,9.19,7.2853,fetes
+SKU0249,Vins & Spiritueux Nationale B 16,Boissons,Vins & Spiritueux,Nationale B,11.92,9.1866,fetes
+SKU0250,Vins & Spiritueux MDD Eco 17,Boissons,Vins & Spiritueux,MDD Eco,8.95,6.5405,fetes
+SKU0251,Vins & Spiritueux MDD Premium 18,Boissons,Vins & Spiritueux,MDD Premium,15.14,11.6526,fetes
+SKU0252,Vins & Spiritueux Nationale B 19,Boissons,Vins & Spiritueux,Nationale B,15.53,11.6414,fetes
+SKU0253,Vins & Spiritueux Nationale B 20,Boissons,Vins & Spiritueux,Nationale B,6.97,5.4752,fetes
+SKU0254,Vins & Spiritueux Nationale C 21,Boissons,Vins & Spiritueux,Nationale C,18.07,13.7072,fetes
+SKU0255,Vins & Spiritueux Nationale C 22,Boissons,Vins & Spiritueux,Nationale C,8.51,6.5971,fetes
+SKU0256,Vins & Spiritueux Regionale 23,Boissons,Vins & Spiritueux,Regionale,9.52,6.5516,fetes
+SKU0257,Vins & Spiritueux Regionale 24,Boissons,Vins & Spiritueux,Regionale,17.39,13.6718,fetes
+SKU0258,Vins & Spiritueux Nationale A 25,Boissons,Vins & Spiritueux,Nationale A,16.23,12.8866,fetes
+SKU0259,Vins & Spiritueux MDD Premium 26,Boissons,Vins & Spiritueux,MDD Premium,14.43,9.9824,fetes
+SKU0260,Soin du corps MDD Eco 01,Hygiene & Beaute,Soin du corps,MDD Eco,4.2,3.1166,plat
+SKU0261,Soin du corps MDD Eco 02,Hygiene & Beaute,Soin du corps,MDD Eco,3.27,2.3722,plat
+SKU0262,Soin du corps Nationale B 03,Hygiene & Beaute,Soin du corps,Nationale B,8.77,6.0613,plat
+SKU0263,Soin du corps Nationale C 04,Hygiene & Beaute,Soin du corps,Nationale C,7.35,5.3097,plat
+SKU0264,Soin du corps MDD Eco 05,Hygiene & Beaute,Soin du corps,MDD Eco,2.81,1.883,plat
+SKU0265,Soin du corps Nationale A 06,Hygiene & Beaute,Soin du corps,Nationale A,4.34,3.2875,plat
+SKU0266,Soin du corps MDD Eco 07,Hygiene & Beaute,Soin du corps,MDD Eco,6.31,4.1248,plat
+SKU0267,Soin du corps MDD Eco 08,Hygiene & Beaute,Soin du corps,MDD Eco,4.09,2.7883,plat
+SKU0268,Soin du corps Nationale A 09,Hygiene & Beaute,Soin du corps,Nationale A,4.62,3.5148,plat
+SKU0269,Soin du corps MDD Eco 10,Hygiene & Beaute,Soin du corps,MDD Eco,2.69,1.7924,plat
+SKU0270,Soin du corps Nationale B 11,Hygiene & Beaute,Soin du corps,Nationale B,3.28,2.4274,plat
+SKU0271,Soin du corps Nationale B 12,Hygiene & Beaute,Soin du corps,Nationale B,7.27,5.1046,plat
+SKU0272,Soin du corps MDD Premium 13,Hygiene & Beaute,Soin du corps,MDD Premium,4.39,3.0693,plat
+SKU0273,Soin du corps Nationale A 14,Hygiene & Beaute,Soin du corps,Nationale A,6.95,4.9576,plat
+SKU0274,Soin du corps Nationale B 15,Hygiene & Beaute,Soin du corps,Nationale B,5.21,4.0485,plat
+SKU0275,Soin du corps Nationale A 16,Hygiene & Beaute,Soin du corps,Nationale A,6.65,5.0704,plat
+SKU0276,Soin du corps Nationale C 17,Hygiene & Beaute,Soin du corps,Nationale C,5.4,3.9929,plat
+SKU0277,Soin du corps MDD Eco 18,Hygiene & Beaute,Soin du corps,MDD Eco,4.16,2.8973,plat
+SKU0278,Soin du corps Nationale B 19,Hygiene & Beaute,Soin du corps,Nationale B,5.84,4.5178,plat
+SKU0279,Soin du corps MDD Eco 20,Hygiene & Beaute,Soin du corps,MDD Eco,5.71,4.12,plat
+SKU0280,Soin du corps Nationale A 21,Hygiene & Beaute,Soin du corps,Nationale A,3.71,2.8005,plat
+SKU0281,Soin du corps Nationale A 22,Hygiene & Beaute,Soin du corps,Nationale A,6.05,4.3302,plat
+SKU0282,Soin du corps Nationale B 23,Hygiene & Beaute,Soin du corps,Nationale B,6.04,4.1342,plat
+SKU0283,Soin du corps MDD Eco 24,Hygiene & Beaute,Soin du corps,MDD Eco,3.43,2.4286,plat
+SKU0284,Capillaire Nationale C 01,Hygiene & Beaute,Capillaire,Nationale C,5.29,3.5046,plat
+SKU0285,Capillaire Nationale C 02,Hygiene & Beaute,Capillaire,Nationale C,5.27,3.4083,plat
+SKU0286,Capillaire Nationale A 03,Hygiene & Beaute,Capillaire,Nationale A,11.76,8.7692,plat
+SKU0287,Capillaire Nationale A 04,Hygiene & Beaute,Capillaire,Nationale A,7.97,5.0825,plat
+SKU0288,Capillaire Nationale B 05,Hygiene & Beaute,Capillaire,Nationale B,5.1,3.5232,plat
+SKU0289,Capillaire Regionale 06,Hygiene & Beaute,Capillaire,Regionale,5.85,3.8599,plat
+SKU0290,Capillaire Nationale A 07,Hygiene & Beaute,Capillaire,Nationale A,7.78,5.7738,plat
+SKU0291,Capillaire MDD Eco 08,Hygiene & Beaute,Capillaire,MDD Eco,4.95,3.6329,plat
+SKU0292,Capillaire Regionale 09,Hygiene & Beaute,Capillaire,Regionale,5.1,3.7607,plat
+SKU0293,Capillaire Nationale C 10,Hygiene & Beaute,Capillaire,Nationale C,5.93,4.3436,plat
+SKU0294,Capillaire MDD Premium 11,Hygiene & Beaute,Capillaire,MDD Premium,4.4,2.92,plat
+SKU0295,Capillaire Nationale A 12,Hygiene & Beaute,Capillaire,Nationale A,7.1,5.2071,plat
+SKU0296,Capillaire Nationale A 13,Hygiene & Beaute,Capillaire,Nationale A,8.82,6.5314,plat
+SKU0297,Capillaire Nationale A 14,Hygiene & Beaute,Capillaire,Nationale A,4.16,3.0909,plat
+SKU0298,Capillaire MDD Premium 15,Hygiene & Beaute,Capillaire,MDD Premium,6.22,4.05,plat
+SKU0299,Capillaire Regionale 16,Hygiene & Beaute,Capillaire,Regionale,8.75,6.3566,plat
+SKU0300,Capillaire Regionale 17,Hygiene & Beaute,Capillaire,Regionale,4.94,3.3605,plat
+SKU0301,Capillaire Nationale A 18,Hygiene & Beaute,Capillaire,Nationale A,6.38,5.2645,plat
+SKU0302,Parfums Nationale C 01,Hygiene & Beaute,Parfums,Nationale C,25.58,17.9471,fetes
+SKU0303,Parfums MDD Eco 02,Hygiene & Beaute,Parfums,MDD Eco,24.75,16.1837,fetes
+SKU0304,Parfums Nationale C 03,Hygiene & Beaute,Parfums,Nationale C,26.73,19.0226,fetes
+SKU0305,Parfums MDD Premium 04,Hygiene & Beaute,Parfums,MDD Premium,23.22,14.186,fetes
+SKU0306,Parfums Nationale C 05,Hygiene & Beaute,Parfums,Nationale C,30.99,19.5481,fetes
+SKU0307,Parfums Regionale 06,Hygiene & Beaute,Parfums,Regionale,66.59,44.6712,fetes
+SKU0308,Parfums MDD Eco 07,Hygiene & Beaute,Parfums,MDD Eco,24.96,16.9507,fetes
+SKU0309,Parfums MDD Eco 08,Hygiene & Beaute,Parfums,MDD Eco,27.36,17.1073,fetes
+SKU0310,Parfums MDD Premium 09,Hygiene & Beaute,Parfums,MDD Premium,47.07,27.809,fetes
+SKU0311,Parfums Nationale C 10,Hygiene & Beaute,Parfums,Nationale C,24.67,16.4235,fetes
+SKU0312,Lessive MDD Premium 01,Entretien,Lessive,MDD Premium,5.52,4.3392,plat
+SKU0313,Lessive Regionale 02,Entretien,Lessive,Regionale,10.12,8.4407,plat
+SKU0314,Lessive Nationale A 03,Entretien,Lessive,Nationale A,17.79,15.5414,plat
+SKU0315,Lessive Nationale A 04,Entretien,Lessive,Nationale A,9.84,8.5165,plat
+SKU0316,Lessive MDD Eco 05,Entretien,Lessive,MDD Eco,7.27,5.503,plat
+SKU0317,Lessive Regionale 06,Entretien,Lessive,Regionale,10.68,8.4986,plat
+SKU0318,Lessive MDD Premium 07,Entretien,Lessive,MDD Premium,9.12,6.7905,plat
+SKU0319,Lessive MDD Eco 08,Entretien,Lessive,MDD Eco,6.8,5.2098,plat
+SKU0320,Lessive Nationale B 09,Entretien,Lessive,Nationale B,12.7,10.6509,plat
+SKU0321,Lessive Nationale A 10,Entretien,Lessive,Nationale A,11.54,11.1327,plat
+SKU0322,Lessive Nationale C 11,Entretien,Lessive,Nationale C,3.04,2.7113,plat
+SKU0323,Lessive MDD Eco 12,Entretien,Lessive,MDD Eco,7.32,6.1031,plat
+SKU0324,Lessive MDD Eco 13,Entretien,Lessive,MDD Eco,9.41,7.635,plat
+SKU0325,Lessive Nationale B 14,Entretien,Lessive,Nationale B,9.07,7.571,plat
+SKU0326,Nettoyants MDD Premium 01,Entretien,Nettoyants,MDD Premium,3.7,2.87,printemps
+SKU0327,Nettoyants Nationale B 02,Entretien,Nettoyants,Nationale B,3.43,2.9506,printemps
+SKU0328,Nettoyants MDD Premium 03,Entretien,Nettoyants,MDD Premium,2.9,2.0651,printemps
+SKU0329,Nettoyants MDD Eco 04,Entretien,Nettoyants,MDD Eco,2.26,1.7309,printemps
+SKU0330,Nettoyants Nationale A 05,Entretien,Nettoyants,Nationale A,4.77,4.1403,printemps
+SKU0331,Nettoyants Nationale B 06,Entretien,Nettoyants,Nationale B,4.73,3.9203,printemps
+SKU0332,Nettoyants Nationale B 07,Entretien,Nettoyants,Nationale B,3.93,3.1436,printemps
+SKU0333,Nettoyants Nationale A 08,Entretien,Nettoyants,Nationale A,4.28,3.4699,printemps
+SKU0334,Nettoyants Nationale C 09,Entretien,Nettoyants,Nationale C,3.86,3.2746,printemps
+SKU0335,Nettoyants Nationale C 10,Entretien,Nettoyants,Nationale C,2.97,2.4293,printemps
+SKU0336,Nettoyants Nationale A 11,Entretien,Nettoyants,Nationale A,6.07,4.709,printemps
+SKU0337,Nettoyants Nationale B 12,Entretien,Nettoyants,Nationale B,3.36,2.7,printemps
+SKU0338,Nettoyants Nationale B 13,Entretien,Nettoyants,Nationale B,3.59,2.9111,printemps
+SKU0339,Nettoyants Nationale A 14,Entretien,Nettoyants,Nationale A,3.95,3.3933,printemps
+SKU0340,Nettoyants Nationale A 15,Entretien,Nettoyants,Nationale A,4.79,3.9992,printemps
+SKU0341,Nettoyants MDD Eco 16,Entretien,Nettoyants,MDD Eco,2.95,2.2856,printemps
+SKU0342,Pret-a-porter Nationale B 01,Textile,Pret-a-porter,Nationale B,22.12,15.7218,fetes
+SKU0343,Pret-a-porter MDD Premium 02,Textile,Pret-a-porter,MDD Premium,17.8,11.6059,fetes
+SKU0344,Pret-a-porter MDD Premium 03,Textile,Pret-a-porter,MDD Premium,15.38,9.1615,fetes
+SKU0345,Pret-a-porter MDD Premium 04,Textile,Pret-a-porter,MDD Premium,18.63,11.0066,fetes
+SKU0346,Pret-a-porter Nationale B 05,Textile,Pret-a-porter,Nationale B,21.73,14.2652,fetes
+SKU0347,Pret-a-porter Nationale B 06,Textile,Pret-a-porter,Nationale B,11.02,7.5159,fetes
+SKU0348,Pret-a-porter Nationale B 07,Textile,Pret-a-porter,Nationale B,20.09,13.4634,fetes
+SKU0349,Pret-a-porter Nationale A 08,Textile,Pret-a-porter,Nationale A,32.09,21.9209,fetes
+SKU0350,Pret-a-porter Nationale B 09,Textile,Pret-a-porter,Nationale B,22.78,15.6595,fetes
+SKU0351,Pret-a-porter Nationale C 10,Textile,Pret-a-porter,Nationale C,24.42,16.4885,fetes
+SKU0352,Pret-a-porter Regionale 11,Textile,Pret-a-porter,Regionale,25.93,17.3344,fetes
+SKU0353,Pret-a-porter Nationale B 12,Textile,Pret-a-porter,Nationale B,24.19,16.1259,fetes
+SKU0354,Pret-a-porter Nationale A 13,Textile,Pret-a-porter,Nationale A,18.09,12.7995,fetes
+SKU0355,Pret-a-porter Regionale 14,Textile,Pret-a-porter,Regionale,16.41,10.2162,fetes
+SKU0356,Pret-a-porter Nationale C 15,Textile,Pret-a-porter,Nationale C,17.5,11.4307,fetes
+SKU0357,Pret-a-porter Nationale A 16,Textile,Pret-a-porter,Nationale A,15.65,10.0351,fetes
+SKU0358,Pret-a-porter Nationale B 17,Textile,Pret-a-porter,Nationale B,22.32,14.8672,fetes
+SKU0359,Pret-a-porter Nationale B 18,Textile,Pret-a-porter,Nationale B,19.05,11.8494,fetes
+SKU0360,Pret-a-porter Nationale C 19,Textile,Pret-a-porter,Nationale C,25.44,17.25,fetes
+SKU0361,Pret-a-porter MDD Eco 20,Textile,Pret-a-porter,MDD Eco,10.4,6.2627,fetes
+SKU0362,Pret-a-porter Nationale C 21,Textile,Pret-a-porter,Nationale C,18.13,12.0256,fetes
+SKU0363,Pret-a-porter MDD Eco 22,Textile,Pret-a-porter,MDD Eco,13.17,8.8208,fetes
+SKU0364,Pret-a-porter MDD Premium 23,Textile,Pret-a-porter,MDD Premium,21.82,12.8913,fetes
+SKU0365,Pret-a-porter Nationale B 24,Textile,Pret-a-porter,Nationale B,16.88,10.5101,fetes
+SKU0366,Pret-a-porter MDD Eco 25,Textile,Pret-a-porter,MDD Eco,13.46,8.1154,fetes
+SKU0367,Pret-a-porter MDD Premium 26,Textile,Pret-a-porter,MDD Premium,21.12,12.9017,fetes
+SKU0368,Pret-a-porter MDD Eco 27,Textile,Pret-a-porter,MDD Eco,9.11,5.4263,fetes
+SKU0369,Pret-a-porter Nationale A 28,Textile,Pret-a-porter,Nationale A,19.47,13.4249,fetes
+SKU0370,Chaussant Nationale B 01,Textile,Chaussant,Nationale B,12.87,9.1564,hiver
+SKU0371,Chaussant Regionale 02,Textile,Chaussant,Regionale,12.95,7.8307,hiver
+SKU0372,Chaussant Nationale B 03,Textile,Chaussant,Nationale B,16.08,10.433,hiver
+SKU0373,Chaussant Nationale A 04,Textile,Chaussant,Nationale A,16.82,11.6034,hiver
+SKU0374,Chaussant Nationale B 05,Textile,Chaussant,Nationale B,9.0,6.0001,hiver
+SKU0375,Chaussant Nationale C 06,Textile,Chaussant,Nationale C,9.13,5.7846,hiver
+SKU0376,Chaussant Nationale A 07,Textile,Chaussant,Nationale A,21.48,15.4348,hiver
+SKU0377,Chaussant Nationale A 08,Textile,Chaussant,Nationale A,13.24,9.3505,hiver
+SKU0378,Chaussant Nationale C 09,Textile,Chaussant,Nationale C,15.66,10.7823,hiver
+SKU0379,Chaussant Nationale A 10,Textile,Chaussant,Nationale A,10.74,7.4615,hiver
+SKU0380,Chaussant MDD Eco 11,Textile,Chaussant,MDD Eco,7.0,4.5135,hiver
+SKU0381,Chaussant MDD Eco 12,Textile,Chaussant,MDD Eco,8.01,4.7323,hiver
+SKU0382,Chaussant MDD Eco 13,Textile,Chaussant,MDD Eco,8.07,5.6992,hiver
+SKU0383,Chaussant Nationale C 14,Textile,Chaussant,Nationale C,10.59,7.4049,hiver
+SKU0384,Art de la table MDD Eco 01,Maison & Loisirs,Art de la table,MDD Eco,9.63,5.9791,fetes
+SKU0385,Art de la table MDD Premium 02,Maison & Loisirs,Art de la table,MDD Premium,14.85,9.601,fetes
+SKU0386,Art de la table Nationale C 03,Maison & Loisirs,Art de la table,Nationale C,21.52,16.7759,fetes
+SKU0387,Art de la table MDD Premium 04,Maison & Loisirs,Art de la table,MDD Premium,12.63,8.1226,fetes
+SKU0388,Art de la table MDD Eco 05,Maison & Loisirs,Art de la table,MDD Eco,11.51,7.7817,fetes
+SKU0389,Art de la table MDD Eco 06,Maison & Loisirs,Art de la table,MDD Eco,13.45,8.841,fetes
+SKU0390,Art de la table Regionale 07,Maison & Loisirs,Art de la table,Regionale,16.62,11.6627,fetes
+SKU0391,Art de la table Nationale A 08,Maison & Loisirs,Art de la table,Nationale A,17.04,12.5407,fetes
+SKU0392,Art de la table Regionale 09,Maison & Loisirs,Art de la table,Regionale,7.75,5.6574,fetes
+SKU0393,Art de la table MDD Premium 10,Maison & Loisirs,Art de la table,MDD Premium,13.28,8.6586,fetes
+SKU0394,Art de la table Nationale B 11,Maison & Loisirs,Art de la table,Nationale B,10.84,8.0715,fetes
+SKU0395,Art de la table Nationale C 12,Maison & Loisirs,Art de la table,Nationale C,22.03,15.7864,fetes
+SKU0396,Art de la table MDD Eco 13,Maison & Loisirs,Art de la table,MDD Eco,7.31,5.3098,fetes
+SKU0397,Art de la table MDD Premium 14,Maison & Loisirs,Art de la table,MDD Premium,11.12,7.188,fetes
+SKU0398,Art de la table Nationale C 15,Maison & Loisirs,Art de la table,Nationale C,10.74,7.4975,fetes
+SKU0399,Art de la table MDD Premium 16,Maison & Loisirs,Art de la table,MDD Premium,16.52,11.3521,fetes
+SKU0400,Art de la table Nationale B 17,Maison & Loisirs,Art de la table,Nationale B,11.41,7.9336,fetes
+SKU0401,Art de la table MDD Eco 18,Maison & Loisirs,Art de la table,MDD Eco,6.86,4.6225,fetes
+SKU0402,Jardin & Plein air Nationale B 01,Maison & Loisirs,Jardin & Plein air,Nationale B,26.64,20.0826,printemps
+SKU0403,Jardin & Plein air Nationale A 02,Maison & Loisirs,Jardin & Plein air,Nationale A,34.42,26.7605,printemps
+SKU0404,Jardin & Plein air MDD Eco 03,Maison & Loisirs,Jardin & Plein air,MDD Eco,27.22,17.195,printemps
+SKU0405,Jardin & Plein air MDD Premium 04,Maison & Loisirs,Jardin & Plein air,MDD Premium,17.82,11.1838,printemps
+SKU0406,Jardin & Plein air MDD Eco 05,Maison & Loisirs,Jardin & Plein air,MDD Eco,10.94,7.7941,printemps
+SKU0407,Jardin & Plein air MDD Eco 06,Maison & Loisirs,Jardin & Plein air,MDD Eco,15.39,11.048,printemps
+SKU0408,Jardin & Plein air Nationale A 07,Maison & Loisirs,Jardin & Plein air,Nationale A,21.27,16.974,printemps
+SKU0409,Jardin & Plein air Nationale A 08,Maison & Loisirs,Jardin & Plein air,Nationale A,28.22,20.8754,printemps
+SKU0410,Jardin & Plein air MDD Premium 09,Maison & Loisirs,Jardin & Plein air,MDD Premium,21.93,15.3542,printemps
+SKU0411,Jardin & Plein air MDD Eco 10,Maison & Loisirs,Jardin & Plein air,MDD Eco,10.77,8.1437,printemps
+SKU0412,Jardin & Plein air Nationale B 11,Maison & Loisirs,Jardin & Plein air,Nationale B,16.06,11.33,printemps
+SKU0413,Jardin & Plein air Nationale C 12,Maison & Loisirs,Jardin & Plein air,Nationale C,30.0,21.6731,printemps
+SKU0414,Jardin & Plein air Regionale 13,Maison & Loisirs,Jardin & Plein air,Regionale,18.8,13.1395,printemps
+SKU0415,Jardin & Plein air Nationale A 14,Maison & Loisirs,Jardin & Plein air,Nationale A,22.09,16.5793,printemps
+SKU0416,Jardin & Plein air Nationale C 15,Maison & Loisirs,Jardin & Plein air,Nationale C,17.92,13.8531,printemps
+SKU0417,Jardin & Plein air Nationale A 16,Maison & Loisirs,Jardin & Plein air,Nationale A,26.6,20.1684,printemps
+SKU0418,Jouets Nationale B 01,Maison & Loisirs,Jouets,Nationale B,17.98,12.7761,fetes
+SKU0419,Jouets MDD Premium 02,Maison & Loisirs,Jouets,MDD Premium,28.38,17.444,fetes
+SKU0420,Jouets Nationale B 03,Maison & Loisirs,Jouets,Nationale B,28.6,21.362,fetes
+SKU0421,Jouets Nationale A 04,Maison & Loisirs,Jouets,Nationale A,21.05,16.057,fetes
+SKU0422,Jouets Regionale 05,Maison & Loisirs,Jouets,Regionale,18.35,13.7232,fetes
+SKU0423,Jouets Nationale A 06,Maison & Loisirs,Jouets,Nationale A,31.58,24.4902,fetes
+SKU0424,Jouets Nationale B 07,Maison & Loisirs,Jouets,Nationale B,14.57,10.9295,fetes
+SKU0425,Jouets Nationale A 08,Maison & Loisirs,Jouets,Nationale A,20.43,14.1333,fetes
+SKU0426,Jouets MDD Eco 09,Maison & Loisirs,Jouets,MDD Eco,16.67,11.2253,fetes
+SKU0427,Jouets MDD Premium 10,Maison & Loisirs,Jouets,MDD Premium,16.21,10.6732,fetes
+SKU0428,Jouets MDD Premium 11,Maison & Loisirs,Jouets,MDD Premium,14.54,9.2322,fetes
+SKU0429,Jouets Nationale B 12,Maison & Loisirs,Jouets,Nationale B,21.08,14.3066,fetes
+SKU0430,Jouets Regionale 13,Maison & Loisirs,Jouets,Regionale,17.33,11.8553,fetes
+SKU0431,Jouets Nationale B 14,Maison & Loisirs,Jouets,Nationale B,17.97,13.463,fetes
+SKU0432,Jouets Nationale B 15,Maison & Loisirs,Jouets,Nationale B,19.76,14.5551,fetes
+SKU0433,Jouets Nationale C 16,Maison & Loisirs,Jouets,Nationale C,9.05,7.0831,fetes
+SKU0434,Jouets Nationale A 17,Maison & Loisirs,Jouets,Nationale A,21.0,15.5596,fetes
+SKU0435,Jouets Nationale A 18,Maison & Loisirs,Jouets,Nationale A,20.52,14.0169,fetes
+SKU0436,Jouets Nationale B 19,Maison & Loisirs,Jouets,Nationale B,18.72,13.9256,fetes
+SKU0437,Jouets Nationale C 20,Maison & Loisirs,Jouets,Nationale C,9.16,6.4825,fetes

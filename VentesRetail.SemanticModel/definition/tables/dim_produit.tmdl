@@ -1,0 +1,94 @@
+table dim_produit
+
+	column produit_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: produit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle_produit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: libelle_produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorie
+		dataType: string
+		summarizeBy: none
+		sourceColumn: categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column sous_categorie
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sous_categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column marque
+		dataType: string
+		summarizeBy: none
+		sourceColumn: marque
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix_vente_ht
+		dataType: double
+		formatString: #,0.00 "€"
+		summarizeBy: none
+		sourceColumn: prix_vente_ht
+
+		annotation SummarizationSetBy = Automatic
+
+	column cout_achat_ht
+		dataType: double
+		formatString: #,0.00 "€"
+		summarizeBy: none
+		sourceColumn: cout_achat_ht
+
+		annotation SummarizationSetBy = Automatic
+
+	column profil_saison
+		dataType: string
+		summarizeBy: none
+		sourceColumn: profil_saison
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_marque
+		dataType: string
+		summarizeBy: none
+		sourceColumn: type_marque
+
+		annotation SummarizationSetBy = Automatic
+
+	column taux_marge_tarif
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: taux_marge_tarif
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_prix
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment_prix
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_produit = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(CheminDonnees & "\dim_produit.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Types = Table.TransformColumnTypes(Entetes, {{"produit_id", type text}, {"libelle_produit", type text}, {"categorie", type text}, {"sous_categorie", type text}, {"marque", type text}, {"prix_vente_ht", type number}, {"cout_achat_ht", type number}, {"profil_saison", type text}}, "en-US"),
+					TypeMarque = Table.AddColumn(Types, "type_marque", each if Text.StartsWith([marque], "MDD") then "MDD" else "Marque nationale", type text),
+					TauxTarif = Table.AddColumn(TypeMarque, "taux_marge_tarif", each if [prix_vente_ht] = 0 then null else ([prix_vente_ht] - [cout_achat_ht]) / [prix_vente_ht], type number),
+					Segment = Table.AddColumn(TauxTarif, "segment_prix", each if [prix_vente_ht] < 3 then "1 - Entree de gamme" else if [prix_vente_ht] < 10 then "2 - Coeur de gamme" else if [prix_vente_ht] < 25 then "3 - Superieur" else "4 - Premium", type text)
+				in
+					Segment

@@ -1,0 +1,15 @@
+table param_Transfert
+
+	column Taux
+		dataType: double
+		isNameInferred
+		sourceColumn: [Taux]
+		formatString: 0%
+		summarizeBy: none
+		type: calculatedTableColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition param_Transfert = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0.4, 1, 0.05), "Taux", [Value])

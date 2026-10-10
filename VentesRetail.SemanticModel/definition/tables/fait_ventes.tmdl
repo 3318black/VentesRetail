@@ -1,0 +1,144 @@
+table fait_ventes
+
+	column ligne_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ligne_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticket_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column magasin_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: magasin_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column produit_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: produit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantite
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantite
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix_unitaire_ht
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: prix_unitaire_ht
+
+		annotation SummarizationSetBy = Automatic
+
+	column taux_remise
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: taux_remise
+
+		annotation SummarizationSetBy = Automatic
+
+	column ca_ht
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: ca_ht
+
+		annotation SummarizationSetBy = Automatic
+
+	column cout_ht
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: cout_ht
+
+		annotation SummarizationSetBy = Automatic
+
+	column marge_ht
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: marge_ht
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_promo
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: flag_promo
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_retour
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: flag_retour
+
+		annotation SummarizationSetBy = Automatic
+
+	column ca_tarif_ht
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: ca_tarif_ht
+
+		annotation SummarizationSetBy = Automatic
+
+	column montant_remise
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: montant_remise
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fait_ventes = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(CheminDonnees & "\fait_ventes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Types = Table.TransformColumnTypes(Entetes, {{"ligne_id", Int64.Type}, {"ticket_id", type text}, {"date_vente", type date}, {"magasin_id", type text}, {"produit_id", type text}, {"quantite", Int64.Type}, {"prix_unitaire_ht", type number}, {"taux_remise", type number}, {"ca_ht", type number}, {"cout_ht", type number}}, "en-US"),
+					MajusculeMag = Table.TransformColumns(Types, {{"magasin_id", each Text.Upper(Text.Trim(_)), type text}}),
+					Fusion = Table.NestedJoin(MajusculeMag, {"produit_id"}, dim_produit, {"produit_id"}, "ref_produit", JoinKind.LeftOuter),
+					Tarif = Table.ExpandTableColumn(Fusion, "ref_produit", {"prix_vente_ht"}, {"prix_tarif"}),
+					PrixComble = Table.AddColumn(Tarif, "prix_final", each if [prix_unitaire_ht] = null then [prix_tarif] else [prix_unitaire_ht], type number),
+					Nettoye = Table.RemoveColumns(PrixComble, {"prix_unitaire_ht", "prix_tarif"}),
+					Renomme = Table.RenameColumns(Nettoye, {{"prix_final", "prix_unitaire_ht"}}),
+					Cle = Table.AddColumn(Renomme, "date_key", each Date.Year([date_vente]) * 10000 + Date.Month([date_vente]) * 100 + Date.Day([date_vente]), Int64.Type),
+					Marge = Table.AddColumn(Cle, "marge_ht", each [ca_ht] - [cout_ht], type number),
+					Promo = Table.AddColumn(Marge, "flag_promo", each if [taux_remise] > 0 then 1 else 0, Int64.Type),
+					Retour = Table.AddColumn(Promo, "flag_retour", each if [quantite] < 0 then 1 else 0, Int64.Type),
+					CATarif = Table.AddColumn(Retour, "ca_tarif_ht", each [prix_unitaire_ht] * [quantite], type number),
+					Remise = Table.AddColumn(CATarif, "montant_remise", each [ca_tarif_ht] - [ca_ht], type number),
+					Final = Table.RemoveColumns(Remise, {"date_vente"})
+				in
+					Final

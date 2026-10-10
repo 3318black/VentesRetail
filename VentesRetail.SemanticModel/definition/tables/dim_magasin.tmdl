@@ -1,0 +1,78 @@
+table dim_magasin
+
+	column magasin_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: magasin_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_magasin
+		dataType: string
+		summarizeBy: none
+		sourceColumn: nom_magasin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column format_magasin
+		dataType: string
+		summarizeBy: none
+		sourceColumn: format_magasin
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_m2
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: surface_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_ouverture
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: date_ouverture
+
+		annotation SummarizationSetBy = Automatic
+
+	column indice_trafic
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: indice_trafic
+
+		annotation SummarizationSetBy = Automatic
+
+	column tranche_surface
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tranche_surface
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_magasin = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(CheminDonnees & "\dim_magasin.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Types = Table.TransformColumnTypes(Entetes, {{"magasin_id", type text}, {"nom_magasin", type text}, {"ville", type text}, {"region", type text}, {"format_magasin", type text}, {"surface_m2", Int64.Type}, {"date_ouverture", type date}, {"indice_trafic", type number}}, "en-US"),
+					Tranche = Table.AddColumn(Types, "tranche_surface", each if [surface_m2] >= 2500 then "Grande surface" else if [surface_m2] >= 800 then "Moyenne surface" else "Petite surface", type text)
+				in
+					Tranche

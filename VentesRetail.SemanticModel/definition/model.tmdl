@@ -1,0 +1,14 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table dim_date
+ref table dim_magasin
+ref table dim_produit
+ref table fait_ventes
+ref table param_Transfert
+ref table '_Mesures'

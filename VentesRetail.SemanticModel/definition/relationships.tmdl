@@ -1,0 +1,11 @@
+relationship rel_faits_date
+	fromColumn: fait_ventes.date_key
+	toColumn: dim_date.date_key
+
+relationship rel_faits_magasin
+	fromColumn: fait_ventes.magasin_id
+	toColumn: dim_magasin.magasin_id
+
+relationship rel_faits_produit
+	fromColumn: fait_ventes.produit_id
+	toColumn: dim_produit.produit_id

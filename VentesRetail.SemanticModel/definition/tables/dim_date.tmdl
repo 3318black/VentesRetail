@@ -1,0 +1,120 @@
+table dim_date
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_mois
+		dataType: string
+		summarizeBy: none
+		sourceColumn: nom_mois
+		sortByColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee_mois
+		dataType: string
+		summarizeBy: none
+		sourceColumn: annee_mois
+		sortByColumn: index_mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_semaine
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: num_semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column jour_semaine
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: jour_semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_jour
+		dataType: string
+		summarizeBy: none
+		sourceColumn: nom_jour
+		sortByColumn: jour_semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_weekend
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: est_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column index_mois
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: index_mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column saison_com
+		dataType: string
+		summarizeBy: none
+		sourceColumn: saison_com
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+					Jours = List.Dates(DateDebut, Duration.Days(DateFin - DateDebut) + 1, #duration(1, 0, 0, 0)),
+					T = Table.FromList(Jours, Splitter.SplitByNothing(), {"date"}),
+					Types = Table.TransformColumnTypes(T, {{"date", type date}}),
+					K = Table.AddColumn(Types, "date_key", each Date.Year([date]) * 10000 + Date.Month([date]) * 100 + Date.Day([date]), Int64.Type),
+					An = Table.AddColumn(K, "annee", each Date.Year([date]), Int64.Type),
+					Tri = Table.AddColumn(An, "trimestre", each Date.QuarterOfYear([date]), Int64.Type),
+					Mo = Table.AddColumn(Tri, "mois", each Date.Month([date]), Int64.Type),
+					NomMois = Table.AddColumn(Mo, "nom_mois", each Date.ToText([date], [Format = "MMMM", Culture = "fr-FR"]), type text),
+					AM = Table.AddColumn(NomMois, "annee_mois", each Date.ToText([date], [Format = "yyyy-MM"]), type text),
+					Sem = Table.AddColumn(AM, "num_semaine", each Date.WeekOfYear([date]), Int64.Type),
+					JS = Table.AddColumn(Sem, "jour_semaine", each Date.DayOfWeek([date], Day.Monday) + 1, Int64.Type),
+					NomJour = Table.AddColumn(JS, "nom_jour", each Date.ToText([date], [Format = "dddd", Culture = "fr-FR"]), type text),
+					WE = Table.AddColumn(NomJour, "est_weekend", each if Date.DayOfWeek([date], Day.Monday) >= 5 then 1 else 0, Int64.Type),
+					IdxMois = Table.AddColumn(WE, "index_mois", each (Date.Year([date]) - Date.Year(DateDebut)) * 12 + Date.Month([date]) - Date.Month(DateDebut), Int64.Type),
+					Saison = Table.AddColumn(IdxMois, "saison_com", each if Date.Month([date]) = 12 or (Date.Month([date]) = 11 and Date.Day([date]) >= 15) then "Fetes" else if List.Contains({7, 8}, Date.Month([date])) then "Ete" else if Date.Month([date]) = 9 then "Rentree" else if List.Contains({1, 2}, Date.Month([date])) then "Soldes hiver" else if List.Contains({3, 4, 5}, Date.Month([date])) then "Printemps" else "Courant", type text)
+				in
+					Saison

@@ -1,0 +1,57 @@
+{
+  "id": 0,
+  "sections": [
+    {
+      "id": 0,
+      "name": "Page1",
+      "displayName": "1 - Saisonnalite",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{}",
+      "displayOption": 1,
+      "height": 720.0,
+      "width": 1280.0
+    },
+    {
+      "id": 1,
+      "name": "Page2",
+      "displayName": "2 - Marge par categorie",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [],
+      "config": "{}",
+      "displayOption": 1,
+      "height": 720.0,
+      "width": 1280.0
+    },
+    {
+      "id": 2,
+      "name": "Page3",
+      "displayName": "3 - Classement magasins",
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [],
+      "config": "{}",
+      "displayOption": 1,
+      "height": 720.0,
+      "width": 1280.0
+    },
+    {
+      "id": 3,
+      "name": "Page4",
+      "displayName": "4 - Methode",
+      "filters": "[]",
+      "ordinal": 3,
+      "visualContainers": [],
+      "config": "{}",
+      "displayOption": 1,
+      "height": 720.0,
+      "width": 1280.0
+    }
+  ],
+  "config": "{\"version\":\"5.43\"}",
+  "layoutOptimization": 0,
+  "publicCustomVisuals": [],
+  "resourcePackages": []
+}
