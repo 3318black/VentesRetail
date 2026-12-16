@@ -1,0 +1,102 @@
+// Correctif du 11/12/2026 : l'indice saisonnier mélange saisonnalité et tendance.
+// Coller ce bloc entier dans la vue Requête DAX de VentesRetail_v2.pbix, l'exécuter pour
+// contrôler le tableau de résultat, puis cliquer « Mettre à jour le modèle avec les modifications ».
+//
+// ---------------------------------------------------------------------------
+// LE PROBLÈME
+//
+// Les données couvrent 18 mois : janvier à juin existent deux fois (2025 et 2026),
+// juillet à décembre une seule (2025). La mesure `Indice saisonnier` normalise
+// correctement ce déséquilibre via `Nb occurrences du mois` — mais elle compare
+// malgré tout une moyenne bi-annuelle à une observation unique.
+//
+// Or il y a une tendance. Sur les six mois chevauchants :
+//     S1 2025 : 1 458 021 €
+//     S1 2026 : 1 624 376 €   soit +11,41 %
+//
+// Cette croissance contamine l'indice. Les mois du premier semestre sont mesurés
+// à un niveau mélangé 2025/2026, donc plus élevé, tandis que ceux du second
+// semestre restent au niveau 2025 seul. Résultat : le premier semestre ressort
+// gonflé, le second déprimé, et une partie de ce qu'on lit comme de la
+// saisonnalité n'est en réalité que de la croissance.
+//
+// LA CORRECTION
+//
+// Calculer l'indice sur une fenêtre de 12 mois homogène : 2025 seul.
+//
+// Pourquoi pas une moyenne des ratios par année, qui utiliserait les 18 mois ?
+// Parce que 2026 ne compte que six mois, tous structurellement sous la moyenne
+// annuelle (janvier à juin sont des mois creux ici). Sa moyenne annuelle serait
+// donc trop basse et gonflerait artificiellement ses propres ratios. Le biais
+// changerait de forme sans disparaître.
+//
+// Pourquoi pas un ratio à la moyenne mobile 12 mois, la méthode de référence ?
+// Parce qu'une moyenne mobile centrée exige six mois de part et d'autre : sur
+// 18 mois, elle ne produirait de ratios que pour six à sept mois sur douze.
+//
+// Avec 18 mois de données, la fenêtre homogène est la seule option à la fois
+// rigoureuse et complète. Elle coûte l'information de 2026 sur la saisonnalité,
+// ce qui est le bon arbitrage : 2026 sert à mesurer la croissance, 2025 à
+// mesurer la forme saisonnière.
+// ---------------------------------------------------------------------------
+//
+// VALEURS ATTENDUES sur la période complète, sans filtre.
+// Calculées indépendamment du modèle, directement sur fait_ventes.csv.
+//
+//   mois   Indice actuel   Indice base 2025   Écart
+//   jan         97,3              93,9        +3,4
+//   fév         90,8              88,3        +2,5
+//   mar         98,4              96,2        +2,2
+//   avr         95,5              92,5        +3,0
+//   mai         95,4              92,9        +2,5
+//   juin        92,8              89,8        +3,0
+//   juil        93,5              96,0        -2,5
+//   août        81,5              83,7        -2,1
+//   sep         95,3              97,8        -2,5
+//   oct         98,5             101,1        -2,6
+//   nov        109,9             112,8        -2,9
+//   déc        151,0             155,0        -4,0
+//
+// Écart absolu moyen 2,8 points, maximum 4,0 points sur décembre.
+// Les conclusions tiennent — décembre reste massivement saisonnier, août creux —
+// mais l'amplitude était sous-estimée de 4 points sur le mois qui porte le
+// message de la page 1.
+
+DEFINE
+
+    MEASURE '_Mesures'[Indice saisonnier (base 2025)] =
+        // 100 = mois moyen de l'année de référence. Supérieur à 100 = mois sur-performant.
+        // Les filtres sur dim_date sont retirés pour que la référence reste stable quel
+        // que soit le segment de dates ; ceux sur magasin, produit et catégorie restent
+        // actifs, donc l'indice réagit encore aux segments de la page.
+        VAR AnneeBase = 2025
+        VAR MoisCourant = SELECTEDVALUE ( dim_date[mois] )
+        VAR CAParMois =
+            CALCULATETABLE (
+                ADDCOLUMNS ( VALUES ( dim_date[mois] ), "@CA", [CA HT] ),
+                REMOVEFILTERS ( dim_date ),
+                dim_date[annee] = AnneeBase
+            )
+        VAR MoyenneBase = AVERAGEX ( CAParMois, [@CA] )
+        VAR CAMoisCourant = MAXX ( FILTER ( CAParMois, dim_date[mois] = MoisCourant ), [@CA] )
+        RETURN
+            IF ( NOT ISBLANK ( MoisCourant ), DIVIDE ( CAMoisCourant, MoyenneBase ) * 100 )
+
+    MEASURE '_Mesures'[Ecart indice saisonnier (pts)] =
+        // Positif = l'indice non corrigé surestime le mois (premier semestre).
+        // Négatif = il le sous-estime (second semestre).
+        // À afficher sur la page « Méthode et limites » : c'est la preuve chiffrée
+        // que le biais a été identifié et mesuré, pas subi.
+        [Indice saisonnier] - [Indice saisonnier (base 2025)]
+
+// Contrôle : à comparer au tableau des valeurs attendues en tête de fichier.
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[mois],
+    dim_date[nom_mois],
+    "Nb occurrences", [Nb occurrences du mois],
+    "Indice actuel", [Indice saisonnier],
+    "Indice base 2025", [Indice saisonnier (base 2025)],
+    "Ecart (pts)", [Ecart indice saisonnier (pts)]
+)
+ORDER BY dim_date[mois]

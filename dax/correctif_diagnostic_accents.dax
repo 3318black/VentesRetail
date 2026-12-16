@@ -1,0 +1,159 @@
+// Correctif du 15/10/2026 : densité comparée à l'intérieur de chaque format + accents des libellés.
+// Coller ce bloc entier dans la vue Requête DAX de VentesRetail_v2.pbix, l'exécuter pour
+// contrôler le tableau de résultat, puis cliquer « Mettre à jour le modèle avec les modifications ».
+//
+// Valeurs attendues sur la période complète, sans filtre :
+//   Créteil Soleil   rang densité 1, indice 117, « Référence - à dupliquer »
+//   Lyon Part-Dieu   rang densité 2, indice 115, « Référence - à dupliquer »
+//   Nantes Atlantis  rang densité 7, indice  88, « Surface sous-exploitée »
+//   Amiens Nord      rang densité 4, indice  78, « Sous-performance structurelle »
+
+DEFINE
+    // --- Magasins : la densité n'est comparée qu'entre magasins du même format ---
+
+    MEASURE '_Mesures'[Rang densite] =
+        // un hyper n'est classé que parmi les hypers : entre formats, le CA/m² reflète le format, pas la gestion
+        IF (
+            HASONEVALUE ( dim_magasin[nom_magasin] ),
+            VAR DensiteMagasin = [CA au m2]
+            VAR DensitesDuFormat =
+                CALCULATETABLE (
+                    ADDCOLUMNS ( VALUES ( dim_magasin[nom_magasin] ), "@densite", [CA au m2] ),
+                    ALLSELECTED ( dim_magasin ),
+                    VALUES ( dim_magasin[format_magasin] )
+                )
+            RETURN COUNTROWS ( FILTER ( DensitesDuFormat, [@densite] > DensiteMagasin ) ) + 1
+        )
+
+    MEASURE '_Mesures'[Indice densite vs format] =
+        // 100 = densité moyenne du format ; base du diagnostic, plus stable qu'un écart de rangs sur 4 à 7 magasins
+        IF (
+            HASONEVALUE ( dim_magasin[format_magasin] ),
+            VAR DensiteFormat =
+                CALCULATE ( [CA au m2], ALLSELECTED ( dim_magasin ), VALUES ( dim_magasin[format_magasin] ) )
+            RETURN DIVIDE ( [CA au m2], DensiteFormat ) * 100
+        )
+
+    MEASURE '_Mesures'[Ecart taille / efficacite] =
+        // positif = le magasin pèse plus par son CA que par sa densité, au sein de son format
+        IF (
+            HASONEVALUE ( dim_magasin[nom_magasin] ),
+            VAR CAMagasin = [CA HT]
+            VAR CADuFormat =
+                CALCULATETABLE (
+                    ADDCOLUMNS ( VALUES ( dim_magasin[nom_magasin] ), "@ca", [CA HT] ),
+                    ALLSELECTED ( dim_magasin ),
+                    VALUES ( dim_magasin[format_magasin] )
+                )
+            VAR RangCAFormat = COUNTROWS ( FILTER ( CADuFormat, [@ca] > CAMagasin ) ) + 1
+            RETURN [Rang densite] - RangCAFormat
+        )
+
+    MEASURE '_Mesures'[Diagnostic magasin] =
+        VAR EcartMarge = [Ecart de marge vs reseau (pts)]
+        VAR IndiceDensite = [Indice densite vs format]
+        RETURN
+        SWITCH (
+            TRUE (),
+            NOT HASONEVALUE ( dim_magasin[nom_magasin] ), BLANK (),
+            EcartMarge >= 0.5  && IndiceDensite >= 100, "Référence - à dupliquer",
+            EcartMarge <  -0.5 && IndiceDensite <  90,  "Sous-performance structurelle",
+            EcartMarge <  -0.5,                         "Problème de mix ou de promo",
+            IndiceDensite < 90,                         "Surface sous-exploitée",
+            "Conforme au réseau"
+        )
+
+    // --- Accents des autres libellés ---
+
+    MEASURE '_Mesures'[Message historique] =
+        IF (
+            ISBLANK ( [CA N-1] ),
+            "Comparaison N-1 indisponible : historique limité à 18 mois",
+            BLANK ()
+        )
+
+    MEASURE '_Mesures'[Promo rentable ?] =
+        VAR TxPromo = [Taux de marge promo %]
+        VAR TxNormal = [Taux de marge hors promo %]
+        RETURN
+        SWITCH (
+            TRUE (),
+            ISBLANK ( TxPromo ), BLANK (),
+            TxPromo < 0, "Destructrice",
+            TxPromo < TxNormal * 0.5, "À revoir",
+            "Acceptable"
+        )
+
+    MEASURE '_Mesures'[Statut de mix] =
+        VAR E = [Ecart de mix (pts)]
+        RETURN
+        SWITCH (
+            TRUE (),
+            ISBLANK ( E ), BLANK (),
+            E < -3, "Sous-représenté - opportunité à tester",
+            E >  3, "Sur-représenté - signature locale",
+            "Conforme"
+        )
+
+    // --- Quadrants : le libellé change, donc toutes les mesures qui le comparent changent avec lui ---
+
+    MEASURE '_Mesures'[Quadrant assortiment] =
+        VAR Rot = [Rotation mensuelle par magasin]
+        VAR Tx = [Taux de marge %]
+        VAR SeuilRot = [Mediane rotation reseau]
+        VAR SeuilTx = [Mediane taux de marge reseau]
+        RETURN
+        SWITCH (
+            TRUE (),
+            ISBLANK ( Rot ), BLANK (),
+            Rot <  SeuilRot && Tx <  SeuilTx, "A - Délister",
+            Rot <  SeuilRot && Tx >= SeuilTx, "B - Niche",
+            Rot >= SeuilRot && Tx <  SeuilTx, "C - Trafic",
+            "D - Développer"
+        )
+
+    MEASURE '_Mesures'[CA du quadrant A] =
+        CALCULATE (
+            [CA HT],
+            FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Délister" )
+        )
+
+    MEASURE '_Mesures'[Marge du quadrant A] =
+        CALCULATE (
+            [Marge HT],
+            FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Délister" )
+        )
+
+    MEASURE '_Mesures'[Nb SKU a delister] =
+        COUNTROWS (
+            FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Délister" )
+        )
+
+    MEASURE '_Mesures'[Taux de marge du quadrant D] =
+        CALCULATE (
+            [Taux de marge %],
+            FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "D - Développer" )
+        )
+
+    MEASURE '_Mesures'[Marge liberee si delistage] =
+        // hypothèse de report de la demande pilotée par le segment param_Transfert
+        VAR Transfert = SELECTEDVALUE ( param_Transfert[Taux], 0.7 )
+        RETURN [CA du quadrant A] * Transfert * [Taux de marge du quadrant D] - [Marge du quadrant A]
+
+    MEASURE '_Mesures'[Seuil de transfert rentable %] =
+        // en dessous de ce taux de report, le délistage détruit de la marge
+        DIVIDE ( [Marge du quadrant A], [CA du quadrant A] * [Taux de marge du quadrant D] )
+
+// Contrôle : à comparer aux valeurs attendues en tête de fichier
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_magasin[nom_magasin],
+    dim_magasin[format_magasin],
+    "CA HT", [CA HT],
+    "CA au m2", [CA au m2],
+    "Rang densite format", [Rang densite],
+    "Indice densite", [Indice densite vs format],
+    "Ecart marge (pts)", [Ecart de marge vs reseau (pts)],
+    "Diagnostic", [Diagnostic magasin]
+)
+ORDER BY dim_magasin[format_magasin], [Rang densite format]

@@ -78,12 +78,51 @@ table '_Mesures'
 		formatString: #,0 "€"
 		displayFolder: 02 Saisonnalite
 
-	measure 'Part du mois dans l'annee %' = ```
+	measure 'Part du mois dans l''annee %' = ```
 			VAR MoisNormalise = [CA moyen par occurrence de mois]
 			VAR TotalAnnuel = SUMX(ALLSELECTED(dim_date[mois]), [CA moyen par occurrence de mois])
 			RETURN DIVIDE(MoisNormalise, TotalAnnuel)
 			```
 		formatString: 0.0%
+		displayFolder: 02 Saisonnalite
+
+	/// Indice saisonnier sur une fenetre de 12 mois HOMOGENE (2025), sans melange de tendance.
+	measure 'Indice saisonnier (base 2025)' = ```
+			// Les donnees couvrent 18 mois : janvier-juin existent deux fois (2025 et
+			// 2026), juillet-decembre une seule (2025). 'Indice saisonnier' normalise
+			// bien par le nombre d'occurrences, mais compare malgre tout une moyenne
+			// bi-annuelle a une observation unique. Or la croissance est de +11,4 %
+			// sur les six mois chevauchants (S1 2025 : 1 458 021 EUR -> S1 2026 :
+			// 1 624 376 EUR), donc la tendance contamine la saisonnalite : le premier
+			// semestre ressort gonfle de +2,2 a +3,4 points, le second deprime de
+			// -2,1 a -4,0 points (decembre : 151 au lieu de 155).
+			//
+			// Base homogene = 2025 seul. Les filtres sur dim_date sont retires pour
+			// que la reference reste stable quel que soit le segment de dates ; les
+			// filtres sur magasin, produit et categorie restent actifs.
+			VAR AnneeBase = 2025
+			VAR MoisCourant = SELECTEDVALUE(dim_date[mois])
+			VAR CAParMois =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(VALUES(dim_date[mois]), "@CA", [CA HT]),
+			        REMOVEFILTERS(dim_date),
+			        dim_date[annee] = AnneeBase
+			    )
+			VAR MoyenneBase = AVERAGEX(CAParMois, [@CA])
+			VAR CAMoisCourant = MAXX(FILTER(CAParMois, dim_date[mois] = MoisCourant), [@CA])
+			RETURN
+			    IF(NOT ISBLANK(MoisCourant), DIVIDE(CAMoisCourant, MoyenneBase) * 100)
+			```
+		formatString: #,0
+		displayFolder: 02 Saisonnalite
+
+	/// Quantifie le biais de tendance de l'indice saisonnier. A afficher sur la page Methode.
+	measure 'Ecart indice saisonnier (pts)' = ```
+			// Positif = l'indice non corrige surestime le mois (premier semestre).
+			// Negatif = il le sous-estime (second semestre).
+			[Indice saisonnier] - [Indice saisonnier (base 2025)]
+			```
+		formatString: +0.0;-0.0;0.0
 		displayFolder: 02 Saisonnalite
 
 	/// Renvoie BLANK hors de la fenetre comparable (janvier a juin 2026) plutot qu'un faux zero.
@@ -133,7 +172,7 @@ table '_Mesures'
 	measure 'Message historique' = ```
 			IF(
 			    ISBLANK([CA N-1]),
-			    "Comparaison N-1 indisponible : historique limite a 18 mois",
+			    "Comparaison N-1 indisponible : historique limité à 18 mois",
 			    BLANK()
 			)
 			```
@@ -208,7 +247,7 @@ table '_Mesures'
 			    TRUE(),
 			    ISBLANK(TxPromo), BLANK(),
 			    TxPromo < 0, "Destructrice",
-			    TxPromo < TxNormal * 0.5, "A revoir",
+			    TxPromo < TxNormal * 0.5, "À revoir",
 			    "Acceptable"
 			)
 			```
@@ -231,10 +270,30 @@ table '_Mesures'
 		formatString: #,0.00 "€"
 		displayFolder: 06 Magasins
 
+	/// Rang parmi les magasins du meme format : entre formats, le CA/m2 reflete le format, pas la gestion.
 	measure 'Rang densite' = ```
 			IF(
 			    HASONEVALUE(dim_magasin[nom_magasin]),
-			    RANKX(ALLSELECTED(dim_magasin[nom_magasin]), [CA au m2], , DESC, DENSE)
+			    VAR DensiteMagasin = [CA au m2]
+			    VAR DensitesDuFormat =
+			        CALCULATETABLE(
+			            ADDCOLUMNS(VALUES(dim_magasin[nom_magasin]), "@densite", [CA au m2]),
+			            ALLSELECTED(dim_magasin),
+			            VALUES(dim_magasin[format_magasin])
+			        )
+			    RETURN COUNTROWS(FILTER(DensitesDuFormat, [@densite] > DensiteMagasin)) + 1
+			)
+			```
+		formatString: 0
+		displayFolder: 06 Magasins
+
+	/// 100 = densite moyenne du format. Base du diagnostic : plus stable qu'un ecart de rangs sur 4 a 7 magasins.
+	measure 'Indice densite vs format' = ```
+			IF(
+			    HASONEVALUE(dim_magasin[format_magasin]),
+			    VAR DensiteFormat =
+			        CALCULATE([CA au m2], ALLSELECTED(dim_magasin), VALUES(dim_magasin[format_magasin]))
+			    RETURN DIVIDE([CA au m2], DensiteFormat) * 100
 			)
 			```
 		formatString: 0
@@ -249,8 +308,21 @@ table '_Mesures'
 		formatString: 0
 		displayFolder: 06 Magasins
 
-	/// Positif : le magasin est plus gros que performant.
-	measure 'Ecart taille / efficacite' = [Rang densite] - [Rang CA]
+	/// Positif : au sein de son format, le magasin pese plus par son CA que par sa densite.
+	measure 'Ecart taille / efficacite' = ```
+			IF(
+			    HASONEVALUE(dim_magasin[nom_magasin]),
+			    VAR CAMagasin = [CA HT]
+			    VAR CADuFormat =
+			        CALCULATETABLE(
+			            ADDCOLUMNS(VALUES(dim_magasin[nom_magasin]), "@ca", [CA HT]),
+			            ALLSELECTED(dim_magasin),
+			            VALUES(dim_magasin[format_magasin])
+			        )
+			    VAR RangCAFormat = COUNTROWS(FILTER(CADuFormat, [@ca] > CAMagasin)) + 1
+			    RETURN [Rang densite] - RangCAFormat
+			)
+			```
 		formatString: +0;-0;0
 		displayFolder: 06 Magasins
 
@@ -260,16 +332,16 @@ table '_Mesures'
 
 	measure 'Diagnostic magasin' = ```
 			VAR EcartMarge = [Ecart de marge vs reseau (pts)]
-			VAR EcartDensite = [Ecart taille / efficacite]
+			VAR IndiceDensite = [Indice densite vs format]
 			RETURN
 			SWITCH(
 			    TRUE(),
 			    NOT HASONEVALUE(dim_magasin[nom_magasin]), BLANK(),
-			    EcartMarge >= 0.5 && EcartDensite <= 0, "Reference - a dupliquer",
-			    EcartMarge < -0.5 && EcartDensite > 3, "Sous-performance structurelle",
-			    EcartMarge < -0.5, "Probleme de mix ou de promo",
-			    EcartDensite > 3, "Surface sous-exploitee",
-			    "Conforme au reseau"
+			    EcartMarge >= 0.5 && IndiceDensite >= 100, "Référence - à dupliquer",
+			    EcartMarge < -0.5 && IndiceDensite < 90, "Sous-performance structurelle",
+			    EcartMarge < -0.5, "Problème de mix ou de promo",
+			    IndiceDensite < 90, "Surface sous-exploitée",
+			    "Conforme au réseau"
 			)
 			```
 		displayFolder: 06 Magasins
@@ -301,10 +373,10 @@ table '_Mesures'
 			SWITCH(
 			    TRUE(),
 			    ISBLANK(Rot), BLANK(),
-			    Rot < SeuilRot && Tx < SeuilTx, "A - Delister",
+			    Rot < SeuilRot && Tx < SeuilTx, "A - Délister",
 			    Rot < SeuilRot && Tx >= SeuilTx, "B - Niche",
 			    Rot >= SeuilRot && Tx < SeuilTx, "C - Trafic",
-			    "D - Developper"
+			    "D - Développer"
 			)
 			```
 		displayFolder: 07 Assortiment
@@ -312,7 +384,7 @@ table '_Mesures'
 	measure 'CA du quadrant A' = ```
 			CALCULATE(
 			    [CA HT],
-			    FILTER(VALUES(dim_produit[produit_id]), [Quadrant assortiment] = "A - Delister")
+			    FILTER(VALUES(dim_produit[produit_id]), [Quadrant assortiment] = "A - Délister")
 			)
 			```
 		formatString: #,0 "€"
@@ -321,7 +393,7 @@ table '_Mesures'
 	measure 'Marge du quadrant A' = ```
 			CALCULATE(
 			    [Marge HT],
-			    FILTER(VALUES(dim_produit[produit_id]), [Quadrant assortiment] = "A - Delister")
+			    FILTER(VALUES(dim_produit[produit_id]), [Quadrant assortiment] = "A - Délister")
 			)
 			```
 		formatString: #,0 "€"
@@ -329,7 +401,7 @@ table '_Mesures'
 
 	measure 'Nb SKU a delister' = ```
 			COUNTROWS(
-			    FILTER(VALUES(dim_produit[produit_id]), [Quadrant assortiment] = "A - Delister")
+			    FILTER(VALUES(dim_produit[produit_id]), [Quadrant assortiment] = "A - Délister")
 			)
 			```
 		formatString: #,0
@@ -338,7 +410,7 @@ table '_Mesures'
 	measure 'Taux de marge du quadrant D' = ```
 			CALCULATE(
 			    [Taux de marge %],
-			    FILTER(VALUES(dim_produit[produit_id]), [Quadrant assortiment] = "D - Developper")
+			    FILTER(VALUES(dim_produit[produit_id]), [Quadrant assortiment] = "D - Développer")
 			)
 			```
 		formatString: 0.0%
@@ -390,8 +462,8 @@ table '_Mesures'
 			SWITCH(
 			    TRUE(),
 			    ISBLANK(E), BLANK(),
-			    E < -3, "Sous-represente - opportunite a tester",
-			    E > 3, "Sur-represente - signature locale",
+			    E < -3, "Sous-représenté - opportunité à tester",
+			    E > 3, "Sur-représenté - signature locale",
 			    "Conforme"
 			)
 			```

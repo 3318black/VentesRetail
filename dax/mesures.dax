@@ -143,7 +143,7 @@ AVERAGEX (
 Message historique =
 IF (
     ISBLANK ( [CA N-1] ),
-    "Comparaison N-1 indisponible : historique limite a 18 mois",
+    "Comparaison N-1 indisponible : historique limité à 18 mois",
     BLANK ()
 )
 
@@ -212,7 +212,7 @@ RETURN MargeTheorique - [Marge promo]
 
 Promo rentable ? =
 IF ( [Taux de marge promo %] < 0, "Destructrice",
-    IF ( [Taux de marge promo %] < [Taux de marge hors promo %] * 0.5, "A revoir", "Acceptable" ) )
+    IF ( [Taux de marge promo %] < [Taux de marge hors promo %] * 0.5, "À revoir", "Acceptable" ) )
 
 
 // -----------------------------------------------------------------------------
@@ -232,9 +232,26 @@ CA au m2 =
 DIVIDE ( [CA HT], [Surface totale] )
 
 Rang densite =
+// rang parmi les magasins du meme format : entre formats, le CA/m2 reflete le format, pas la gestion
 IF (
     HASONEVALUE ( dim_magasin[nom_magasin] ),
-    RANKX ( ALLSELECTED ( dim_magasin[nom_magasin] ), [CA au m2],, DESC, DENSE )
+    VAR DensiteMagasin = [CA au m2]
+    VAR DensitesDuFormat =
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( dim_magasin[nom_magasin] ), "@densite", [CA au m2] ),
+            ALLSELECTED ( dim_magasin ),
+            VALUES ( dim_magasin[format_magasin] )
+        )
+    RETURN COUNTROWS ( FILTER ( DensitesDuFormat, [@densite] > DensiteMagasin ) ) + 1
+)
+
+Indice densite vs format =
+// 100 = densite moyenne du format ; base du diagnostic, plus stable qu'un ecart de rangs sur 4 a 7 magasins
+IF (
+    HASONEVALUE ( dim_magasin[format_magasin] ),
+    VAR DensiteFormat =
+        CALCULATE ( [CA au m2], ALLSELECTED ( dim_magasin ), VALUES ( dim_magasin[format_magasin] ) )
+    RETURN DIVIDE ( [CA au m2], DensiteFormat ) * 100
 )
 
 Rang marge =
@@ -244,20 +261,32 @@ IF (
 )
 
 Ecart taille / efficacite =
-// positif = le magasin est plus gros que performant
-[Rang densite] - [Rang CA]
+// positif = au sein de son format, le magasin pese plus par son CA que par sa densite
+IF (
+    HASONEVALUE ( dim_magasin[nom_magasin] ),
+    VAR CAMagasin = [CA HT]
+    VAR CADuFormat =
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( dim_magasin[nom_magasin] ), "@ca", [CA HT] ),
+            ALLSELECTED ( dim_magasin ),
+            VALUES ( dim_magasin[format_magasin] )
+        )
+    VAR RangCAFormat = COUNTROWS ( FILTER ( CADuFormat, [@ca] > CAMagasin ) ) + 1
+    RETURN [Rang densite] - RangCAFormat
+)
 
 Diagnostic magasin =
 VAR EcartMarge = [Ecart de marge vs reseau (pts)]
-VAR EcartDensite = [Ecart taille / efficacite]
+VAR IndiceDensite = [Indice densite vs format]
 RETURN
 SWITCH (
     TRUE (),
-    EcartMarge >= 0.5  && EcartDensite <= 0, "Reference - a dupliquer",
-    EcartMarge <  -0.5 && EcartDensite >  3, "Sous-performance structurelle",
-    EcartMarge <  -0.5,                      "Probleme de mix ou de promo",
-    EcartDensite > 3,                        "Surface sous-exploitee",
-    "Conforme au reseau"
+    NOT HASONEVALUE ( dim_magasin[nom_magasin] ), BLANK (),
+    EcartMarge >= 0.5  && IndiceDensite >= 100, "Référence - à dupliquer",
+    EcartMarge <  -0.5 && IndiceDensite <  90,  "Sous-performance structurelle",
+    EcartMarge <  -0.5,                         "Problème de mix ou de promo",
+    IndiceDensite < 90,                         "Surface sous-exploitée",
+    "Conforme au réseau"
 )
 
 Contribution au CA reseau % =
@@ -304,21 +333,21 @@ RETURN
 SWITCH (
     TRUE (),
     ISBLANK ( Rot ), BLANK (),
-    Rot <  SeuilR && Tx <  SeuilT, "A - Delister",
+    Rot <  SeuilR && Tx <  SeuilT, "A - Délister",
     Rot <  SeuilR && Tx >= SeuilT, "B - Niche",
     Rot >= SeuilR && Tx <  SeuilT, "C - Trafic",
-    "D - Developper"
+    "D - Développer"
 )
 
 CA du quadrant A =
 CALCULATE (
     [CA HT],
-    FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Delister" )
+    FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Délister" )
 )
 
 Nb SKU a delister =
 COUNTROWS (
-    FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Delister" )
+    FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Délister" )
 )
 
 Marge liberee si delistage =
@@ -328,12 +357,12 @@ VAR CA_A      = [CA du quadrant A]
 VAR Marge_A   =
     CALCULATE (
         [Marge HT],
-        FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Delister" )
+        FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Délister" )
     )
 VAR TxRemplacement =
     CALCULATE (
         [Taux de marge %],
-        FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "D - Developper" )
+        FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "D - Développer" )
     )
 RETURN CA_A * Transfert * TxRemplacement - Marge_A
 
@@ -342,12 +371,12 @@ Seuil de transfert rentable % =
 VAR Marge_A =
     CALCULATE (
         [Marge HT],
-        FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Delister" )
+        FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "A - Délister" )
     )
 VAR TxRemplacement =
     CALCULATE (
         [Taux de marge %],
-        FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "D - Developper" )
+        FILTER ( VALUES ( dim_produit[produit_id] ), [Quadrant assortiment] = "D - Développer" )
     )
 RETURN DIVIDE ( Marge_A, [CA du quadrant A] * TxRemplacement )
 
@@ -385,8 +414,8 @@ VAR E = [Ecart de mix (pts)]
 RETURN
 SWITCH (
     TRUE (),
-    E < -3, "Sous-represente - opportunite a tester",
-    E >  3, "Sur-represente - signature locale",
+    E < -3, "Sous-représenté - opportunité à tester",
+    E >  3, "Sur-représenté - signature locale",
     "Conforme"
 )
 
